@@ -723,6 +723,10 @@
         .minimal-view .class-slot .course-name,.minimal-view .subject-item .course-name {display:block;font-weight:650;}
         .minimal-view .class-slot.selected {box-shadow:0 0 0 2px #245e2b inset; font-weight:700;}
         .minimal-view .class-slot.disabled {opacity:.35;}
+        .class-slot.alternative-group:not(.selected) {opacity:.40;}
+        .class-slot.alternative-group:not(.disabled):hover,.class-slot.alternative-group:not(.disabled):focus-visible {opacity:1;}
+        .minimal-class-id {display:none;}
+        .minimal-view .minimal-class-id {display:block;font-size:.74rem;font-weight:500;line-height:1.25;margin-top:.25rem;color:#34495e;font-variant-numeric:tabular-nums;}
         .minimal-view .subject-item {padding:.5rem .75rem;}
         .gpa-panel {margin-top:1.3rem;padding:1.5rem;background:#fff;border:1px solid #d5dce5;border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.05);}
         .gpa-header h2 {color:#1976d2;margin:.2rem 0 .5rem;font-size:1.3rem}
@@ -731,6 +735,12 @@
         .gpa-result{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.25rem;margin:1rem 0;background:#eaf3ff;border:1px solid #c2d9f5;border-radius:8px;gap:.75rem;}
         .gpa-result span,.gpa-result small{display:block;color:#25496d;font-weight:600}
         .gpa-result strong{display:block;font-size:2rem;color:#12457c;font-variant-numeric:tabular-nums;line-height:1.4}
+        .gpa-goal {display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;align-items:start;padding:1rem 1.25rem;margin:1rem 0;background:#f3f8f4;border:1px solid #c8dfca;border-radius:8px;}
+        .gpa-goal label,.gpa-goal span {display:block;font-weight:600;color:#274d32;margin-bottom:.35rem;}
+        .gpa-goal input {max-width:10rem;}
+        .gpa-goal strong {display:block;font-size:1.75rem;color:#285b36;line-height:1.4;font-variant-numeric:tabular-nums;}
+        .gpa-goal small {display:block;color:#3e5545;line-height:1.45;}
+        .gpa-goal small.goal-warning {color:#a32626;font-weight:600;}
         .gpa-table-wrap{overflow-x:auto}
         .gpa-table{border-collapse:collapse;width:100%;min-width:340px;text-align:left;font-size:.94rem;}
         .gpa-table th,.gpa-table td{padding:.55rem .5rem;border-bottom:1px solid #e1e6ed;}
@@ -751,7 +761,7 @@
             <h1>Lập kế hoạch đăng ký học phần cùng QHQT51 ở Học kỳ 6</h1>
             <div class="important-notice">
                 ĐÂY KHÔNG PHẢI LÀ TRANG WEB CHÍNH THỨC<br>
-                Học kỳ II năm học 2026–2027 · Đăng ký chính thức và kiểm tra lịch trên hệ thống QLĐT
+                Học kỳ II năm học 2026–2027 · <strong>Đăng ký học phần lúc 08:00 ngày 26/12/2026</strong><br>Đăng ký chính thức và kiểm tra lịch trên hệ thống QLĐT
             </div>
         </div>
 
@@ -963,14 +973,18 @@
             <div><span id="gpaLabel">Điểm trung bình tạm thời</span><strong id="gpaValue">—</strong><small id="gpaCount">0/18 môn · 0/49 tín chỉ</small></div>
             <button id="resetGrades" class="action-button outline" type="button">Xóa điểm</button>
           </div>
+          <div class="gpa-goal" aria-labelledby="gpaGoalTitle">
+            <div><label id="gpaGoalTitle" for="gpaTarget">Mục tiêu điểm trung bình cuối cùng</label><input id="gpaTarget" class="gpa-input" type="text" inputmode="decimal" autocomplete="off" maxlength="13" value="8,41111" aria-describedby="gpaGoalNote"><small>Điều chỉnh mục tiêu từ 0 đến 10.</small></div>
+            <div aria-live="polite"><span>Điểm trung bình cần đạt ở các môn còn lại</span><strong id="gpaGoalValue">—</strong><small id="gpaGoalNote"></small></div>
+          </div>
           <div class="gpa-table-wrap">
             <table class="gpa-table">
-                <thead><tr><th scope="col">Học phần</th><th scope="col">Kỳ</th><th scope="col">TC</th><th scope="col">Điểm hệ 10</th></tr></thead>
+                <thead><tr><th scope="col">Học phần</th><th scope="col">TC</th><th scope="col">Điểm hệ 10</th></tr></thead>
                 <tbody id="gpaRows"></tbody>
             </table>
           </div>
           <p id="gpaError" role="status" class="gpa-error"></p>
-          <p class="gpa-footnote">Công thức: tổng (điểm × số tín chỉ) chia tổng tín chỉ của các môn đã nhập điểm. Điểm chỉ tính trên trình duyệt, không gửi đi và không liên quan đến các lớp bạn chọn.</p>
+          <p class="gpa-footnote">Công thức: tổng (điểm × số tín chỉ) chia tổng tín chỉ của các môn đã nhập điểm. Điểm cần đạt = (mục tiêu × 49 tín chỉ − tổng điểm quy đổi đã có) / số tín chỉ còn lại. Điểm chỉ tính trên trình duyệt, không gửi đi và không liên quan đến các lớp bạn chọn.</p>
         </section>
 
     </div>
@@ -998,6 +1012,9 @@ let completed=new Set(), hideUnselected=false, minimalView=false, warningTimer;
 const storageKey='qhqt51-planning-hk6-2026-27-v1'; // do not overwrite HK5 saved plans
 let plans={subjectPlans:{},schedulePlans:[],completed:[],minimalView:false};
 const slotElements=new Map();
+const slotCourseCounts=new Map();
+for(const s of classData){const key=`${s.thu}:${s.ca}:${s.courseKey}`;slotCourseCounts.set(key,(slotCourseCounts.get(key)||0)+1);}
+const showMinimalClassId=s=>(slotCourseCounts.get(`${s.thu}:${s.ca}:${s.courseKey}`)||0)>1;
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const times={1:'7:00 – 9:30',2:'9:45 – 12:15',3:'12:45 – 15:15',4:'15:30 – 18:00'};
 const selectedBundles=()=>[...selected.values()];
@@ -1055,6 +1072,7 @@ function init(){
     el.tabIndex=0;el.setAttribute('role','button');
     el.setAttribute('aria-label',`${s.tenHocPhan} · Nhóm ${s.soThuTu} · Thứ ${s.thu}, ca ${s.ca} · Phòng ${s.phongHoc}`);
     el.innerHTML=`<span class="slot-details"><span class="course-category">${categories[s.category]}</span><br></span><strong class="course-name">${esc(s.tenHocPhan)}</strong><span class="slot-details"><br>Mã HP: ${esc(s.maHocPhan)} · Nhóm ${esc(s.soThuTu)}<br>Phòng: ${esc(s.phongHoc)}${b.sessions.length>1?'<br><span class="paired-note">Chọn cả hai buổi cùng nhóm '+esc(b.group)+'</span>':''}${s.note?'<br><span class="course-note">'+esc(s.note)+'</span>':''}</span>`;
+    if(showMinimalClassId(s)){const label=document.createElement('span');label.className='minimal-class-id';label.textContent=`${s.maHocPhan} · Nhóm ${s.soThuTu}`;el.appendChild(label);}
     el.addEventListener('click',()=>pickBundle(b,{toggle:true}));
     el.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();pickBundle(b,{toggle:true});}});
     cell.appendChild(el);
@@ -1100,6 +1118,7 @@ function render(){
     const err=!active&&!done?validateBundle(b):null;
     for(const el of els){
       el.classList.toggle('selected',active);el.classList.toggle('disabled',!!err);el.classList.toggle('completed-course',done);
+      el.classList.toggle('alternative-group',!active&&selected.get(b.selectionKey)?.courseKey===b.courseKey);
       el.style.display=done||(!active&&hideUnselected)?'none':'block';
       el.setAttribute('aria-pressed',String(active));el.setAttribute('aria-disabled',String(!!err||done));
       const session=JSON.parse(el.dataset.classInfo);el.title=`${session.tenHocPhan}
@@ -1291,21 +1310,36 @@ function calculateGradeAverage(values){
     const fixed=(numerator*100000n*2n+denominator)/(2n*denominator);
     formatted=(fixed/100000n).toString()+','+(fixed%100000n).toString().padStart(5,'0');
   }
-  return {formatted,credits,count,invalid,complete:count===gradeCourses.length};
+  return {formatted,credits,count,invalid,numerator,complete:count===gradeCourses.length};
+}
+function calculateGradeGoal(result,targetRaw){
+  const target=parseGrade(targetRaw),remaining=gradeCredits-result.credits,remainingCount=gradeCourses.length-result.count;
+  const summary=remainingCount+' môn · '+remaining+' tín chỉ còn lại';
+  if(target===undefined||target===null)return {formatted:'—',note:'Nhập mục tiêu hợp lệ từ 0 đến 10.',invalid:true,warning:true};
+  if(result.invalid.length)return {formatted:'—',note:'Sửa các điểm không hợp lệ để tính mục tiêu.',invalid:false,warning:true};
+  const required=target*BigInt(gradeCredits)-result.numerator;
+  if(!remaining)return {formatted:'—',note:required<=0n?'Đã có đủ điểm và đạt mục tiêu.':'Đã có đủ điểm nhưng chưa đạt mục tiêu.',invalid:false,warning:required>0n};
+  if(required<=0n)return {formatted:'0,00000',note:summary+' · Đã đủ tổng điểm để đạt mục tiêu, ngay cả khi các môn còn lại đạt 0.',invalid:false,warning:false};
+  const denominator=BigInt(remaining)*gradeScale;
+  const fixed=(required*100000n*2n+denominator)/(2n*denominator);
+  const formatted=(fixed/100000n).toString()+','+(fixed%100000n).toString().padStart(5,'0');
+  const impossible=required>10n*denominator;
+  return {formatted,note:summary+(impossible?' · Không khả thi: điểm cần đạt vượt 10.':' · Trung bình theo trọng số tín chỉ; nếu các môn đạt cùng mức điểm, đây là mức cần đạt mỗi môn.'),invalid:false,warning:impossible};
 }
 function initGpa(){
   const tbody=$('gpaRows');
   gradeCourses.forEach((c,i)=>{
     const row=document.createElement('tr');
-    row.innerHTML=`<td><label for="grade-${i}">${esc(c[0])}</label></td><td>${c[1]}</td><td>${c[2]}</td><td><input class="gpa-input" id="grade-${i}" type="text" inputmode="decimal" maxlength="13" placeholder="0–10" autocomplete="off" aria-label="Điểm ${esc(c[0])}"></td>`;
+    row.innerHTML=`<td><label for="grade-${i}">${esc(c[0])}</label></td><td>${c[2]}</td><td><input class="gpa-input grade-input" id="grade-${i}" type="text" inputmode="decimal" maxlength="13" placeholder="0–10" autocomplete="off" aria-label="Điểm ${esc(c[0])}"></td>`;
     tbody.appendChild(row);
     row.querySelector('input').addEventListener('input',renderGpa);
   });
-  $('resetGrades').addEventListener('click',()=>{for(const el of document.querySelectorAll('.gpa-input'))el.value='';renderGpa()});
+  $('gpaTarget').addEventListener('input',renderGpa);
+  $('resetGrades').addEventListener('click',()=>{for(const el of document.querySelectorAll('.grade-input'))el.value='';renderGpa()});
   renderGpa();
 }
 function renderGpa(){
-  const inputs=[...document.querySelectorAll('.gpa-input')];
+  const inputs=[...document.querySelectorAll('.grade-input')];
   const result=calculateGradeAverage(inputs.map(i=>i.value));
   const invalid=new Set(result.invalid);
   inputs.forEach((input,i)=>input.setAttribute('aria-invalid',String(invalid.has(i))));
@@ -1313,6 +1347,11 @@ function renderGpa(){
   $('gpaLabel').textContent=result.complete?'Điểm trung bình 18 môn':'Điểm trung bình tạm thời';
   $('gpaCount').textContent=`${result.count}/${gradeCourses.length} môn · ${result.credits}/${gradeCredits} tín chỉ`;
   $('gpaError').textContent=result.invalid.length?'Vui lòng nhập điểm hợp lệ từ 0 đến 10 (dấu chấm hoặc dấu phẩy thập phân).':'';
+  const goal=calculateGradeGoal(result,$('gpaTarget').value);
+  $('gpaTarget').setAttribute('aria-invalid',String(goal.invalid));
+  $('gpaGoalValue').textContent=goal.formatted;
+  $('gpaGoalNote').textContent=goal.note;
+  $('gpaGoalNote').classList.toggle('goal-warning',goal.warning);
 }
 
 </script>
