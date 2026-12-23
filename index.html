@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lập kế hoạch đăng ký học phần QHQT51 — Học kỳ 5</title>
+    <title>Lập kế hoạch đăng ký học phần QHQT51 — Học kỳ 6</title>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -703,15 +703,24 @@
                 font-size: 0.8rem;
             }
         }
+        .class-slot.elective { border-left: 4px solid #557b42; background: #f3f8ef; }
+        .class-slot.elective.selected { background: #dcede1; }
+        .course-progress { padding: 12px 14px; margin: 8px 0; border: 1px solid #dbe4ee; border-radius: 8px; background: #f4f8fc; font-weight: 600; line-height: 1.5; }
+        .class-slot:focus-visible { outline: 3px solid #176dcc; outline-offset: 2px; }
+        .class-slot .paired-note { color:#285684; font-weight:600; }
+        .class-slot .course-note { color:#914f18; }
+        .class-slot.selected { box-shadow: 0 0 0 2px #2e7d32 inset; }
+        .missing-subjects.good { background:#eaf6e9; color: #245b2b; }
+        .course-progress small { display:block; font-weight:400; color:#42586f; }
     </style>
 </head>
 <body>
     <div class="container">
         <div class="header">
-            <h1>Lập kế hoạch đăng ký học phần cùng QHQT51 ở Học kỳ 5</h1>
+            <h1>Lập kế hoạch đăng ký học phần cùng QHQT51 ở Học kỳ 6</h1>
             <div class="important-notice">
                 ĐÂY KHÔNG PHẢI LÀ TRANG WEB CHÍNH THỨC<br>
-                Hãy nhớ đăng ký học phần chính thức trên hệ thống QLĐT vào 8h ngày 03/8/2026
+                Học kỳ II năm học 2026–2027 · Đăng ký chính thức và kiểm tra lịch trên hệ thống QLĐT
             </div>
         </div>
 
@@ -725,6 +734,7 @@
                     <button id="exportBtn" class="action-button primary">Xuất TKB</button>
                 </div>
             </div>
+            <div id="courseProgress" class="course-progress" aria-live="polite"></div>
             <div id="organizedList"></div>
             <div id="missingSubjects" class="missing-subjects" style="display: none;"></div>
         </div>
@@ -804,14 +814,15 @@
             <div class="important-notice">
                 <strong>Nguyên tắc áp dụng:</strong>
                 <ul>
-                    <li>Đăng ký một lớp cho mỗi học phần bắt buộc</li>
+                    <li>Bắt buộc: Phân tích chính sách đối ngoại và Tiếng Anh chuyên ngành IV (chọn cả hai buổi cùng số nhóm, ví dụ 1.1 và 1.2).</li>
+                    <li>Chọn 4 trong 11 học phần tự chọn chuyên ngành, tối đa 6 môn mới trong kỳ này. Một nhóm cho mỗi môn; các môn đã học/học vượt được tính vào yêu cầu tối thiểu.</li>
                     <li>Không được đăng ký các lớp bị trùng thời gian học</li>
                     <li>Môn bổ trợ là hạng mục <strong>có thể chọn</strong>; nếu chọn thì tối đa 1 môn</li>
-                    <li>Môn kỹ năng ngoại ngữ tự chọn là hạng mục <strong>có thể chọn</strong>; nếu chọn thì tối đa 1 môn</li>
+                    <li>Môn kỹ năng ngoại ngữ là hạng mục <strong>có thể chọn</strong>; nếu chọn thì tối đa 1 môn</li>
                 </ul>
                 <strong>Lưu ý khác:</strong>
                 <ul>
-                    <li>Lớp ngoại ngữ trong lịch là Biên dịch II, ngành QHQT, khóa 51</li>
+                    <li>Dữ liệu từ TKB học kỳ II 2026–2027, QHQT khóa 51 kỳ 6 và các lớp ALL theo danh mục. Không có thông tin giảng viên trong tệp; nhóm 6 Ngoại giao văn hóa bắt đầu sớm 04/01, cần kiểm tra lại lịch.</li>
                     <li>Website có thể xuất lịch thành file .txt</li>
                     <li>Website có thể có sai sót, hãy kiểm tra kỹ</li>
                 </ul>
@@ -825,6 +836,7 @@
                 <p>Thứ tự xét ưu tiên: tránh Thứ 7 → phân bố ngày học → tòa nhà → giờ bắt đầu; số ca trống được dùng để phá hòa.</p>
             </div>
             <div class="preference-grid">
+                <div class="preference-field"><label for="electiveTarget">Số môn tự chọn chuyên ngành (kể cả đã học)</label><select id="electiveTarget"><option value="4">4 môn (tối thiểu)</option><option value="5">5 môn</option><option value="6">6 môn</option></select></div>
                 <div class="preference-field">
                     <label for="densityPreference">Phân bố ngày học</label>
                     <select id="densityPreference">
@@ -872,7 +884,7 @@
             </div>
             <details class="completed-courses">
                 <summary>Đã học/học vượt một số môn</summary>
-                <p>Tick các môn đã hoàn thành. Các lớp của môn đó sẽ được ẩn, không bị báo thiếu và không được đưa vào lịch gợi ý.</p>
+                <p>Tick các môn đã hoàn thành. Lớp của môn đó sẽ được ẩn và không được đưa vào lịch gợi ý. Tự chọn chuyên ngành đã học được tính vào mốc 4–6 môn; môn bổ trợ và kỹ năng không tính vào mốc này.</p>
                 <div id="completedCourseOptions" class="completed-course-grid"></div>
             </details>
             <div class="recommendation-actions">
@@ -910,1859 +922,267 @@
             <div id="planningMessage" class="planning-message" aria-live="polite"></div>
         </section>
     </div>
-</body>
+
 <script>
-    // Dữ liệu học kỳ trước được giữ lại để đối chiếu, không dùng để hiển thị.
-    const legacyClassData = false && [
-            // CNXHKH
-            {
-                maHocPhan: 'FC.005.02',
-                tenHocPhan: 'Lịch sử Đảng cộng sản Việt Nam',
-                lopHocPhan: 'LSĐCSVN-QHQT51',
-                soThuTu: '1',
-                thu: 3,
-                ca: 3,
-                phongHoc: 'D209',
-                giangVien: 'Nguyễn Văn Tài'
-            },
-            {
-                maHocPhan: 'FC.005.02',
-                tenHocPhan: 'Lịch sử Đảng cộng sản Việt Nam',
-                lopHocPhan: 'LSĐCSVN-QHQT51',
-                soThuTu: '2',
-                thu: 3,
-                ca: 4,
-                phongHoc: 'D209',
-                giangVien: 'Nguyễn Văn Tài'
-            },
-            {
-                maHocPhan: 'FC.005.02',
-                tenHocPhan: 'Lịch sử Đảng cộng sản Việt Nam',
-                lopHocPhan: 'LSĐCSVN-QHQT51',
-                soThuTu: '3',
-                thu: 7,
-                ca: 4,
-                phongHoc: 'A702',
-                giangVien: 'Nguyễn Văn Khoa'
-            },
-            {
-                maHocPhan: 'FC.005.02',
-                tenHocPhan: 'Lịch sử Đảng cộng sản Việt Nam',
-                lopHocPhan: 'LSĐCSVN-QHQT51',
-                soThuTu: '4',
-                thu: 6,
-                ca: 3,
-                phongHoc: 'A602',
-                giangVien: 'Trần Thị Quỳnh Diễn'
-            },
-            {
-                maHocPhan: 'FC.005.02',
-                tenHocPhan: 'Lịch sử Đảng cộng sản Việt Nam',
-                lopHocPhan: 'LSĐCSVN-QHQT51',
-                soThuTu: '5',
-                thu: 6,
-                ca: 4,
-                phongHoc: 'A602',
-                giangVien: 'Trần Thị Quỳnh Diễn'
-            },
-            {
-                maHocPhan: 'IR.025.03',
-                tenHocPhan: 'Công tác Ngoại giao',
-                lopHocPhan: 'CTNG-QHQT51',
-                soThuTu: '1',
-                thu: 3,
-                ca: 3,
-                phongHoc: 'A400',
-                giangVien: ''
-            },
-            {
-                maHocPhan: 'IR.025.03',
-                tenHocPhan: 'Công tác Ngoại giao',
-                lopHocPhan: 'CTNG-QHQT51',
-                soThuTu: '2',
-                thu: 3,
-                ca: 4,
-                phongHoc: 'D101',
-                giangVien: ''
-            },
-            {
-                maHocPhan: 'IR.025.03',
-                tenHocPhan: 'Công tác Ngoại giao',
-                lopHocPhan: 'CTNG-QHQT51',
-                soThuTu: '3',
-                thu: 7,
-                ca: 3,
-                phongHoc: 'A702',
-                giangVien: ''
-            },
-            {
-                maHocPhan: 'IR.025.03',
-                tenHocPhan: 'Công tác Ngoại giao',
-                lopHocPhan: 'CTNG-QHQT51',
-                soThuTu: '4',
-                thu: 4,
-                ca: 4,
-                phongHoc: 'A702',
-                giangVien: ''
-            },
-            {
-                maHocPhan: 'IR.025.03',
-                tenHocPhan: 'Công tác Ngoại giao',
-                lopHocPhan: 'CTNG-QHQT51',
-                soThuTu: '55',
-                thu: 6,
-                ca: 4,
-                phongHoc: 'A705',
-                giangVien: ''
-            },
-            {
-                maHocPhan: 'IR.024.02',
-                tenHocPhan: 'Kỹ thuật soạn thảo văn bản',
-                lopHocPhan: 'KTSTVB-QHQT51',
-                soThuTu: '1',
-                thu: 3,
-                ca: 3,
-                phongHoc: 'D110',
-                giangVien: ''
-            },
-            {
-                maHocPhan: 'IR.024.02',
-                tenHocPhan: 'Kỹ thuật soạn thảo văn bản',
-                lopHocPhan: 'KTSTVB-QHQT51',
-                soThuTu: '2',
-                thu: 3,
-                ca: 4,
-                phongHoc: 'D110',
-                giangVien: ''
-            },
-            {
-                maHocPhan: 'IR.024.02',
-                tenHocPhan: 'Kỹ thuật soạn thảo văn bản',
-                lopHocPhan: 'KTSTVB-QHQT51',
-                soThuTu: '3',
-                thu: 7,
-                ca: 3,
-                phongHoc: 'D209',
-                giangVien: ''
-            },
-            {
-                maHocPhan: 'IR.024.02',
-                tenHocPhan: 'Kỹ thuật soạn thảo văn bản',
-                lopHocPhan: 'KTSTVB-QHQT51',
-                soThuTu: '4',
-                thu: 6,
-                ca: 3,
-                phongHoc: 'D209',
-                giangVien: ''
-            },
-            {
-                maHocPhan: 'IR.024.02',
-                tenHocPhan: 'Kỹ thuật soạn thảo văn bản',
-                lopHocPhan: 'KTSTVB-QHQT51',
-                soThuTu: '5',
-                thu: 6,
-                ca: 4,
-                phongHoc: 'D209',
-                giangVien: ''
-            },
-            {
-                maHocPhan: 'IR.006.03',
-                tenHocPhan: 'Chính sách đối ngoại Việt Nam từ 1945 đến 1975',
-                lopHocPhan: 'CSĐNVN-QHQT51',
-                soThuTu: '1',
-                thu: 2,
-                ca: 3,
-                phongHoc: 'HTB',
-                giangVien: ''
-            },
-            {
-                maHocPhan: 'IR.006.03',
-                tenHocPhan: 'Chính sách đối ngoại Việt Nam từ 1945 đến 1975',
-                lopHocPhan: 'CSĐNVN-QHQT51',
-                soThuTu: '2',
-                thu: 2,
-                ca: 4,
-                phongHoc: 'HTB',
-                giangVien: ''
-            },
-            {
-                maHocPhan: 'IR.006.03',
-                tenHocPhan: 'Chính sách đối ngoại Việt Nam từ 1945 đến 1975',
-                lopHocPhan: 'CSĐNVN-QHQT51',
-                soThuTu: '3',
-                thu: 5,
-                ca: 3,
-                phongHoc: 'HTB',
-                giangVien: ''
-            },
-            {
-                maHocPhan: 'Bổ trợ',
-                tenHocPhan: 'Công pháp quốc tế (Môn bổ trợ)',
-                lopHocPhan: 'CPQT-ALL',
-                soThuTu: '4',
-                thu: 2,
-                ca: 4,
-                phongHoc: 'A400',
-                giangVien: ''
-            },
-            {
-                maHocPhan: 'Bổ trợ',
-                tenHocPhan: 'Công pháp quốc tế (Môn bổ trợ)',
-                lopHocPhan: 'CPQT-ALL',
-                soThuTu: '5',
-                thu: 5,
-                ca: 3,
-                phongHoc: 'D110',
-                giangVien: ''
-            },
-            {
-                maHocPhan: 'Bổ trợ',
-                tenHocPhan: 'Công pháp quốc tế (Môn bổ trợ)',
-                lopHocPhan: 'CPQT-ALL',
-                soThuTu: '6',
-                thu: 4,
-                ca: 4,
-                phongHoc: 'A701',
-                giangVien: ''
-            },
-            {
-                maHocPhan: 'Bổ trợ',
-                tenHocPhan: 'Công pháp quốc tế (Môn bổ trợ)',
-                lopHocPhan: 'CPQT-ALL',
-                soThuTu: '7',
-                thu: 6,
-                ca: 2,
-                phongHoc: 'A400',
-                giangVien: ''
-            },
-            {
-                maHocPhan: 'Bổ trợ',
-                tenHocPhan: 'Công pháp quốc tế (Môn bổ trợ)',
-                lopHocPhan: 'CPQT-ALL',
-                soThuTu: '8',
-                thu: 3,
-                ca: 4,
-                phongHoc: 'HTB',
-                giangVien: ''
-            },
-            {
-                maHocPhan: 'Bổ trợ',
-                tenHocPhan: 'Công pháp quốc tế (Môn bổ trợ)',
-                lopHocPhan: 'CPQT-ALL',
-                soThuTu: '9',
-                thu: 7,
-                ca: 2,
-                phongHoc: 'A404',
-                giangVien: ''
-            },
-            {
-                maHocPhan: 'Bổ trợ',
-                tenHocPhan: 'Luật Hiến pháp Việt Nam và các nước (Môn bổ trợ)',
-                lopHocPhan: 'LHPVN&CN-ALL',
-                soThuTu: '1',
-                thu: 6,
-                ca: 1,
-                phongHoc: 'D101',
-                giangVien: ''
-            },
-           {   maHocPhan: 'Bổ trợ',
-                tenHocPhan: 'Luật Hiến pháp Việt Nam và các nước (Môn bổ trợ)',
-                lopHocPhan: 'LHPVN&CN-ALL',
-                soThuTu: '2',
-                thu: 4,
-                ca: 4,
-                phongHoc: 'D209',
-                giangVien: ''
-            },
-            {
-                maHocPhan: 'Bổ trợ',
-                tenHocPhan: 'Kinh doanh quốc tế (Môn bổ trợ)',
-                lopHocPhan: 'KDQT-ALL',
-                soThuTu: '4',
-                thu: 4,
-                ca: 4,
-                phongHoc: 'A400',
-                giangVien: 'Trịnh Ngọc Hoài Anh'
-            },
-            {
-                maHocPhan: 'Bổ trợ',
-                tenHocPhan: 'Kinh doanh quốc tế (Môn bổ trợ)',
-                lopHocPhan: 'KDQT-ALL',
-                soThuTu: '5',
-                thu: 6,
-                ca: 3,
-                phongHoc: 'HTB',
-                giangVien: 'Trịnh Ngọc Hoài Anh'
-            },
-            {
-                maHocPhan: 'Bổ trợ',
-                tenHocPhan: 'Kinh doanh quốc tế (Môn bổ trợ)',
-                lopHocPhan: 'KDQT-ALL',
-                soThuTu: '6',
-                thu: 2,
-                ca: 1,
-                phongHoc: 'HTB',
-                giangVien: 'Trịnh Ngọc Hoài Anh'
-            },
-            {
-                maHocPhan: 'Bổ trợ',
-                tenHocPhan: 'Kinh doanh quốc tế (Môn bổ trợ)',
-                lopHocPhan: 'KDQT-ALL',
-                soThuTu: '7',
-                thu: 7,
-                ca: 2,
-                phongHoc: 'A604',
-                giangVien: 'Trịnh Ngọc Hoài Anh'
-            },
-            {
-                maHocPhan: 'Bổ trợ',
-                tenHocPhan: 'Quan hệ kinh tế quốc tế (Môn bổ trợ)',
-                lopHocPhan: 'QHKTQT-ALL',
-                soThuTu: '1',
-                thu: 4,
-                ca: 4,
-                phongHoc: 'A705',
-                giangVien: ''
-            },
-            {
-                maHocPhan: 'Bổ trợ',
-                tenHocPhan: 'Quan hệ kinh tế quốc tế (Môn bổ trợ)',
-                lopHocPhan: 'QHKTQT-ALL',
-                soThuTu: '2',
-                thu: 6,
-                ca: 4,
-                phongHoc: 'D110',
-                giangVien: ''
-            },
-            {
-                maHocPhan: 'Bổ trợ',
-                tenHocPhan: 'Quan hệ kinh tế quốc tế (Môn bổ trợ)',
-                lopHocPhan: 'QHKTQT-ALL',
-                soThuTu: '3',
-                thu: 5,
-                ca: 2,
-                phongHoc: 'D205',
-                giangVien: 'Tào Thị Thanh Hương'
-            },
-            {
-                maHocPhan: 'Bổ trợ',
-                tenHocPhan: 'Quan hệ kinh tế quốc tế (Môn bổ trợ)',
-                lopHocPhan: 'QHKTQT-ALL',
-                soThuTu: '4',
-                thu: 2,
-                ca: 4,
-                phongHoc: 'D205',
-                giangVien: ''
-            },
-            {
-                maHocPhan: 'Bổ trợ',
-                tenHocPhan: 'Đại cương truyền thông quốc tế (Môn bổ trợ)',
-                lopHocPhan: 'ĐCTTQT-ALL',
-                soThuTu: '6',
-                thu: 2,
-                ca: 4,
-                phongHoc: 'D110',
-                giangVien: 'Nguyễn Minh Tuấn'
-            },
-            {
-                maHocPhan: 'Bổ trợ',
-                tenHocPhan: 'Đại cương truyền thông quốc tế (Môn bổ trợ)',
-                lopHocPhan: 'ĐCTTQT-ALL',
-                soThuTu: '7',
-                thu: 4,
-                ca: 3,
-                phongHoc: 'D110',
-                giangVien: 'Nguyễn Minh Tuấn'
-            },
-            {
-                maHocPhan: 'Bổ trợ',
-                tenHocPhan: 'Đại cương truyền thông quốc tế (Môn bổ trợ)',
-                lopHocPhan: 'ĐCTTQT-ALL',
-                soThuTu: '8',
-                thu: 6,
-                ca: 4,
-                phongHoc: 'A300',
-                giangVien: 'Nguyễn Minh Tuấn'
-            },
-            {
-                maHocPhan: 'Bổ trợ',
-                tenHocPhan: 'Đại cương truyền thông quốc tế (Môn bổ trợ)',
-                lopHocPhan: 'ĐCTTQT-ALL',
-                soThuTu: '9',
-                thu: 7,
-                ca: 2,
-                phongHoc: 'A701',
-                giangVien: 'Hồ Thanh Tùng'
-            },
-            {
-                maHocPhan: 'Bổ trợ',
-                tenHocPhan: 'Đại cương truyền thông quốc tế (Môn bổ trợ)',
-                lopHocPhan: 'ĐCTTQT-ALL',
-                soThuTu: '10',
-                thu: 6,
-                ca: 1,
-                phongHoc: 'D209',
-                giangVien: 'Hồ Thanh Tùng'
-            },
-            // Tiếng Anh chuyên ngành
-            {
-                maHocPhan: 'E.014.03',
-                tenHocPhan: 'Biên dịch 1',
-                lopHocPhan: 'BDI-QHQT51',
-                soThuTu: '7',
-                thu: 3,
-                ca: 3,
-                phongHoc: 'A407',
-                giangVien: ''
-            },
-            {
-                maHocPhan: 'E.014.03',
-                tenHocPhan: 'Biên dịch 1',
-                lopHocPhan: 'BDI-QHQT51',
-                soThuTu: '8',
-                thu: 3,
-                ca: 4,
-                phongHoc: 'A407',
-                giangVien: ''
-            },
-            {
-                maHocPhan: 'E.014.03',
-                tenHocPhan: 'Biên dịch 1',
-                lopHocPhan: 'BDI-QHQT51',
-                soThuTu: '9',
-                thu: 7,
-                ca: 4,
-                phongHoc: 'A407',
-                giangVien: ''
-            },
-            {
-                maHocPhan: 'E.014.03',
-                tenHocPhan: 'Biên dịch 1',
-                lopHocPhan: 'BDI-QHQT51',
-                soThuTu: '10',
-                thu: 6,
-                ca: 3,
-                phongHoc: 'A407',
-                giangVien: ''
-            },
-            {
-                maHocPhan: 'E.014.03',
-                tenHocPhan: 'Biên dịch 1',
-                lopHocPhan: 'BDI-QHQT51',
-                soThuTu: '11',
-                thu: 6,
-                ca: 4,
-                phongHoc: 'A407',
-                giangVien: ''
-            },
-            {
-                maHocPhan: 'E.014.03',
-                tenHocPhan: 'Biên dịch 1',
-                lopHocPhan: 'BDI-QHQT51',
-                soThuTu: '12',
-                thu: 7,
-                ca: 3,
-                phongHoc: 'A407',
-                giangVien: ''
-            },
-            {
-                maHocPhan: 'E.014.03',
-                tenHocPhan: 'Biên dịch 1',
-                lopHocPhan: 'BDI-QHQT51',
-                soThuTu: '13',
-                thu: 2,
-                ca: 3,
-                phongHoc: 'A407',
-                giangVien: ''
-            },
-            {
-                maHocPhan: 'E.014.03',
-                tenHocPhan: 'Biên dịch 1',
-                lopHocPhan: 'BDI-QHQT51',
-                soThuTu: '14',
-                thu: 5,
-                ca: 4,
-                phongHoc: 'A407',
-                giangVien: ''
-            },
-        ];
-
-    const rawClassData = [
-        ["FC.004.02","Tư tưởng Hồ Chí Minh","1",3,1,"A306","Nguyễn Mai Phương ","Bắt buộc","FC.004.02"],
-        ["FC.004.02","Tư tưởng Hồ Chí Minh","2",3,2,"A306","Nguyễn Thị Mai Anh ","Bắt buộc","FC.004.02"],
-        ["FC.004.02","Tư tưởng Hồ Chí Minh","3",6,1,"A306","Nguyễn Văn Tài ","Bắt buộc","FC.004.02"],
-        ["FC.004.02","Tư tưởng Hồ Chí Minh","4",6,2,"A306","Nguyễn Văn Tài ","Bắt buộc","FC.004.02"],
-        ["FC.004.02","Tư tưởng Hồ Chí Minh","5",2,2,"A204","Nguyễn Hải Yến","Bắt buộc","FC.004.02"],
-        ["IR.026.03","Đàm phán quốc tế","1",2,1,"D208","Khuất Thị Hồng Hạnh","Bắt buộc","IR.026.03"],
-        ["IR.026.03","Đàm phán quốc tế","2",2,2,"D209","Khuất Thị Hồng Hạnh","Bắt buộc","IR.026.03"],
-        ["IR.026.03","Đàm phán quốc tế","3",4,1,"HTB","Tôn Sinh Thành","Bắt buộc","IR.026.03"],
-        ["IR.026.03","Đàm phán quốc tế","4",4,2,"HTB","Tôn Sinh Thành","Bắt buộc","IR.026.03"],
-        ["IR.032.03","Quản trị toàn cầu","1",3,1,"A204","Phạm Hoàng Sơn, Lê thị Hoài An","Bắt buộc","IR.032.03"],
-        ["IR.032.03","Quản trị toàn cầu","2",3,2,"A204","Đỗ Kim Giang, Lê Thị Hoài An","Bắt buộc","IR.032.03"],
-        ["IR.032.03","Quản trị toàn cầu","3",6,1,"A204","Đỗ Kim Giang, Lê Thị Hoài An","Bắt buộc","IR.032.03"],
-        ["IR.032.03","Quản trị toàn cầu","4",6,2,"A204","Đỗ Kim Giang, Lê Thị Hoài An","Bắt buộc","IR.032.03"],
-        ["IR.032.03","Quản trị toàn cầu","5",5,2,"A204","Phạm Hoàng Sơn, Đỗ Kim Giang, Philippe Le Prestre","Bắt buộc","IR.032.03"],
-        ["IR.011.03","Quan hệ giữa các nước lớn sau chiến tranh lạnh","1",3,1,"A303","Đỗ Kim Giang, Đinh Lê Hồng Giang","Bắt buộc","IR.011.03"],
-        ["IR.011.03","Quan hệ giữa các nước lớn sau chiến tranh lạnh","2",3,2,"A303","Đỗ Sơn Hải","Bắt buộc","IR.011.03"],
-        ["IR.011.03","Quan hệ giữa các nước lớn sau chiến tranh lạnh","3",6,1,"A303","Đỗ Sơn Hải","Bắt buộc","IR.011.03"],
-        ["IR.011.03","Quan hệ giữa các nước lớn sau chiến tranh lạnh","4",6,2,"A303","Đỗ Sơn Hải","Bắt buộc","IR.011.03"],
-        ["IR.011.03","Quan hệ giữa các nước lớn sau chiến tranh lạnh","5",7,1,"A303","Đỗ Kim Giang, Đinh Lê Hồng Giang","Bắt buộc","IR.011.03"],
-        ["IR.007.03","Chính sách đối ngoại Việt Nam từ 1975 đến nay","1",4,2,"A300","Nguyễn Vũ Tùng","Bắt buộc","IR.007.03"],
-        ["IR.007.03","Chính sách đối ngoại Việt Nam từ 1975 đến nay","2",4,1,"A300","Nguyễn Tuấn Việt","Bắt buộc","IR.007.03"],
-        ["IR.007.03","Chính sách đối ngoại Việt Nam từ 1975 đến nay","3",7,2,"A400","Tô Hải Đăng, Lê Đình Tĩnh, Vũ Duy Thành, Hà Việt Anh","Bắt buộc","IR.007.03"],
-        ["E.015.03","Biên dịch II","1",5,2,"A703","Phạm Đức Minh","Bắt buộc","E.015.03"],
-        ["E.015.03","Biên dịch II","2",7,1,"A703","Nguyễn Thạc Dĩnh","Bắt buộc","E.015.03"],
-        ["E.015.03","Biên dịch II","3",4,1,"A601","Ngô Diễm Hằng","Bắt buộc","E.015.03"],
-        ["E.015.03","Biên dịch II","4",4,2,"A601","Ngô Diễm Hằng","Bắt buộc","E.015.03"],
-        ["E.015.03","Biên dịch II","5",4,1,"A603","Vũ Viết Dũng","Bắt buộc","E.015.03"],
-        ["E.015.03","Biên dịch II","6",4,2,"A603","Vũ Viết Dũng","Bắt buộc","E.015.03"],
-        ["E.015.03","Biên dịch II","7",7,2,"A509","Nguyễn Thạc Dĩnh","Bắt buộc","E.015.03"],
-        ["IE.006.03","Quan hệ kinh tế quốc tế","5",4,1,"A502","Hoàng Ngọc Bích","Môn bổ trợ — có thể chọn","optional:supplementary"],
-        ["IE.006.03","Quan hệ kinh tế quốc tế","6",3,4,"D101","Nguyễn Hà Phương","Môn bổ trợ — có thể chọn","optional:supplementary"],
-        ["IE.006.03","Quan hệ kinh tế quốc tế","7",6,4,"A306","Nguyễn Hà Phương","Môn bổ trợ — có thể chọn","optional:supplementary"],
-        ["IE.006.03","Quan hệ kinh tế quốc tế","8",5,4,"A701","Hoàng Ngọc Bích","Môn bổ trợ — có thể chọn","optional:supplementary"],
-        ["IE.042.03","Kinh doanh quốc tế","5",4,3,"A702","Nguyễn Tường Lan","Môn bổ trợ — có thể chọn","optional:supplementary"],
-        ["IE.042.03","Kinh doanh quốc tế","6",5,4,"A300","Lê Hoàng Quỳnh Anh","Môn bổ trợ — có thể chọn","optional:supplementary"],
-        ["IE.042.03","Kinh doanh quốc tế","7",6,4,"A303","Lê Hoàng Quỳnh Anh","Môn bổ trợ — có thể chọn","optional:supplementary"],
-        ["IE.042.03","Kinh doanh quốc tế","8",7,3,"A604","Trịnh Ngọc Hoài Anh, Trịnh Hoàng Trang Linh","Môn bổ trợ — có thể chọn","optional:supplementary"],
-        ["IL.005.03","Công pháp quốc tế","5",3,3,"D110","Hoàng Thị Ngọc Anh, Vũ Thị Ngọc Trang","Môn bổ trợ — có thể chọn","optional:supplementary"],
-        ["IL.005.03","Công pháp quốc tế","6",4,3,"A705","Phạm Lan Dung, Trần Hữu Duy Minh","Môn bổ trợ — có thể chọn","optional:supplementary"],
-        ["IL.005.03","Công pháp quốc tế","7",5,4,"A702","Vũ Thị Ngọc Trang","Môn bổ trợ — có thể chọn","optional:supplementary"],
-        ["IL.005.03","Công pháp quốc tế","8",6,4,"A702","Vũ Thị Ngọc Trang, Bùi Hương Giang","Môn bổ trợ — có thể chọn","optional:supplementary"],
-        ["IC.061.03","Đại cương truyền thông quốc tế","1",2,1,"A502","Nguyễn Minh Tuấn","Môn bổ trợ — có thể chọn","optional:supplementary"],
-        ["IC.061.03","Đại cương truyền thông quốc tế","2",2,2,"A502","Nguyễn Minh Tuấn","Môn bổ trợ — có thể chọn","optional:supplementary"],
-        ["IC.061.03","Đại cương truyền thông quốc tế","3",4,3,"HTB","Hồ Thanh Tùng","Môn bổ trợ — có thể chọn","optional:supplementary"],
-        ["IC.061.03","Đại cương truyền thông quốc tế","4",4,4,"HTB","Hồ Thanh Tùng","Môn bổ trợ — có thể chọn","optional:supplementary"],
-        ["IC.010.03","Ngoại giao văn hóa","7",3,3,"D205","Đỗ Huyền Trang","Môn bổ trợ — có thể chọn","optional:supplementary"],
-        ["IC.010.03","Ngoại giao văn hóa","8",3,4,"D205","Trần Thị Hương","Môn bổ trợ — có thể chọn","optional:supplementary"],
-        ["IC.010.03","Ngoại giao văn hóa","9",5,3,"D205","Trần Thị Hương","Môn bổ trợ — có thể chọn","optional:supplementary"],
-        ["IC.010.03","Ngoại giao văn hóa","10",5,4,"D205","Trần Thị Hương","Môn bổ trợ — có thể chọn","optional:supplementary"],
-        ["E.024.03","Kỹ năng thuyết trình","1",6,1,"D108","Phạm Hải Nam","Kỹ năng ngoại ngữ tự chọn — có thể chọn","optional:language-skill"],
-        ["E.024.03","Kỹ năng thuyết trình","2",6,2,"D108","Phạm Hải Nam","Kỹ năng ngoại ngữ tự chọn — có thể chọn","optional:language-skill"],
-        ["E.057.03","Kỹ năng làm việc nhóm","1",6,1,"D109","Phạm Đức Minh","Kỹ năng ngoại ngữ tự chọn — có thể chọn","optional:language-skill"],
-        ["E.057.03","Kỹ năng làm việc nhóm","2",6,2,"D109","Phạm Đức Minh","Kỹ năng ngoại ngữ tự chọn — có thể chọn","optional:language-skill"],
-        ["E.024.03","Kỹ năng thuyết trình","3",7,1,"D108","Phạm Đức Minh","Kỹ năng ngoại ngữ tự chọn — có thể chọn","optional:language-skill"],
-        ["E.024.03","Kỹ năng thuyết trình","4",7,2,"D108","Phạm Đức Minh","Kỹ năng ngoại ngữ tự chọn — có thể chọn","optional:language-skill"],
-        ["E.041.03","Kỹ năng tư duy phản biện","1",7,2,"D109","Nguyễn Đỗ Ngân Giang","Kỹ năng ngoại ngữ tự chọn — có thể chọn","optional:language-skill"],
-        ["E.043.03","Kỹ năng viết học thuật","1",5,4,"D108","Nguyễn Đỗ Ngân Giang","Kỹ năng ngoại ngữ tự chọn — có thể chọn","optional:language-skill"],
-        ["E.032.03","Xây dựng dự án","4",2,4,"D108","Nguyễn Thị Mỹ Hòa","Kỹ năng ngoại ngữ tự chọn — có thể chọn","optional:language-skill"],
-        ["E.032.03","Xây dựng dự án","5",5,3,"D108","Nguyễn Thị Mỹ Hòa","Kỹ năng ngoại ngữ tự chọn — có thể chọn","optional:language-skill"]
-    ];
-
-    const classData = rawClassData.map(([
-        maHocPhan,
-        tenHocPhan,
-        soThuTu,
-        thu,
-        ca,
-        phongHoc,
-        giangVien,
-        loaiHocPhan,
-        selectionKey
-    ]) => ({
-        maHocPhan,
-        tenHocPhan,
-        soThuTu,
-        thu,
-        ca,
-        phongHoc,
-        giangVien: giangVien.trim(),
-        loaiHocPhan,
-        selectionKey
-    }));
-
-    // Global state management
-    const selectedClasses = new Map();
-    const requiredSelectionKeys = [
-        'FC.004.02',
-        'IR.026.03',
-        'IR.032.03',
-        'IR.011.03',
-        'IR.007.03',
-        'E.015.03'
-    ];
-    const planningStorageKey = 'qhqt51-planning-v1';
-    let planningState = {
-        subjectPlans: {},
-        schedulePlans: []
-    };
-    let isHidingUnselected = false;
-
-    document.addEventListener('DOMContentLoaded', function() {
-        loadPlanningState();
-        initializeTimetable();
-        initializeCompletedCourseOptions();
-        setupEventListeners();
-        applyCompletedCourseVisibility();
-        renderPlanningState();
-        checkMissingSubjects();
+'use strict';
+const classData = [{"row":63,"maHocPhan":"IC.910.03","tenHocPhan":"Ngoại giao văn hóa","soThuTu":"6.1","thu":5,"ca":2,"phongHoc":"A702","category":"supplementary","courseKey":"supplementary:5","selectionKey":"optional:supplementary","bundleId":"supplementary:5:6","rootGroup":"6","start":"04/01/2027","end":"","credits":3,"note":"Lớp bắt đầu sớm; kiểm tra lại ngày học trên QLĐT"},{"row":64,"maHocPhan":"IC.910.03","tenHocPhan":"Ngoại giao văn hóa","soThuTu":"6.2","thu":6,"ca":1,"phongHoc":"A701","category":"supplementary","courseKey":"supplementary:5","selectionKey":"optional:supplementary","bundleId":"supplementary:5:6","rootGroup":"6","start":"04/01/2027","end":"","credits":3,"note":"Lớp bắt đầu sớm; kiểm tra lại ngày học trên QLĐT"},{"row":161,"maHocPhan":"IR.031.03","tenHocPhan":"Phân tích chính sách đối ngoại","soThuTu":"1","thu":2,"ca":2,"phongHoc":"A204","category":"required","courseKey":"required:2","selectionKey":"required:2","bundleId":"required:2:1","rootGroup":"1","start":"15/02/2027","end":"","credits":3,"note":""},{"row":162,"maHocPhan":"IR.031.03","tenHocPhan":"Phân tích chính sách đối ngoại","soThuTu":"2","thu":7,"ca":2,"phongHoc":"D110","category":"required","courseKey":"required:2","selectionKey":"required:2","bundleId":"required:2:2","rootGroup":"2","start":"15/02/2027","end":"","credits":3,"note":""},{"row":163,"maHocPhan":"IR.031.03","tenHocPhan":"Phân tích chính sách đối ngoại","soThuTu":"3","thu":4,"ca":2,"phongHoc":"A303","category":"required","courseKey":"required:2","selectionKey":"required:2","bundleId":"required:2:3","rootGroup":"3","start":"15/02/2027","end":"","credits":3,"note":""},{"row":164,"maHocPhan":"IR.031.03","tenHocPhan":"Phân tích chính sách đối ngoại","soThuTu":"4","thu":5,"ca":1,"phongHoc":"A502","category":"required","courseKey":"required:2","selectionKey":"required:2","bundleId":"required:2:4","rootGroup":"4","start":"15/02/2027","end":"","credits":3,"note":""},{"row":165,"maHocPhan":"IR.031.03","tenHocPhan":"Phân tích chính sách đối ngoại","soThuTu":"5","thu":6,"ca":2,"phongHoc":"D110","category":"required","courseKey":"required:2","selectionKey":"required:2","bundleId":"required:2:5","rootGroup":"5","start":"15/02/2027","end":"","credits":3,"note":""},{"row":166,"maHocPhan":"IR.016.03","tenHocPhan":"An ninh Châu Á - Thái Bình Dương","soThuTu":"1","thu":3,"ca":1,"phongHoc":"A504","category":"elective","courseKey":"elective:1","selectionKey":"elective:1","bundleId":"elective:1:1","rootGroup":"1","start":"15/02/2027","end":"","credits":3,"note":""},{"row":167,"maHocPhan":"IR.016.03","tenHocPhan":"An ninh Châu Á - Thái Bình Dương","soThuTu":"2","thu":2,"ca":1,"phongHoc":"A204","category":"elective","courseKey":"elective:1","selectionKey":"elective:1","bundleId":"elective:1:2","rootGroup":"2","start":"15/02/2027","end":"","credits":3,"note":""},{"row":168,"maHocPhan":"IR.016.03","tenHocPhan":"An ninh Châu Á - Thái Bình Dương","soThuTu":"3","thu":4,"ca":2,"phongHoc":"A306","category":"elective","courseKey":"elective:1","selectionKey":"elective:1","bundleId":"elective:1:3","rootGroup":"3","start":"15/02/2027","end":"","credits":3,"note":""},{"row":169,"maHocPhan":"IR.016.03","tenHocPhan":"An ninh Châu Á - Thái Bình Dương","soThuTu":"4","thu":2,"ca":1,"phongHoc":"D208","category":"elective","courseKey":"elective:1","selectionKey":"elective:1","bundleId":"elective:1:4","rootGroup":"4","start":"15/02/2027","end":"","credits":3,"note":"Dạy bằng tiếng Anh"},{"row":170,"maHocPhan":"IR.018.03","tenHocPhan":"Phân tích chính sách an ninh","soThuTu":"1","thu":2,"ca":2,"phongHoc":"D208","category":"elective","courseKey":"elective:2","selectionKey":"elective:2","bundleId":"elective:2:1","rootGroup":"1","start":"15/02/2027","end":"","credits":3,"note":"Dạy bằng tiếng Anh"},{"row":171,"maHocPhan":"IR.018.03","tenHocPhan":"Phân tích chính sách an ninh","soThuTu":"2","thu":4,"ca":1,"phongHoc":"D101","category":"elective","courseKey":"elective:2","selectionKey":"elective:2","bundleId":"elective:2:2","rootGroup":"2","start":"15/02/2027","end":"","credits":3,"note":""},{"row":172,"maHocPhan":"IR.015.03","tenHocPhan":"Xung đột quốc tế sau Chiến tranh lạnh","soThuTu":"2","thu":5,"ca":2,"phongHoc":"D415","category":"elective","courseKey":"elective:3","selectionKey":"elective:3","bundleId":"elective:3:2","rootGroup":"2","start":"15/02/2027","end":"","credits":3,"note":""},{"row":173,"maHocPhan":"IR.015.03","tenHocPhan":"Xung đột quốc tế sau Chiến tranh lạnh","soThuTu":"3","thu":6,"ca":1,"phongHoc":"D110","category":"elective","courseKey":"elective:3","selectionKey":"elective:3","bundleId":"elective:3:3","rootGroup":"3","start":"15/02/2027","end":"","credits":3,"note":""},{"row":174,"maHocPhan":"IR.019.03","tenHocPhan":"Nghiên cứu Trung Quốc","soThuTu":"1","thu":7,"ca":2,"phongHoc":"D101","category":"elective","courseKey":"elective:4","selectionKey":"elective:4","bundleId":"elective:4:1","rootGroup":"1","start":"15/02/2027","end":"","credits":3,"note":""},{"row":175,"maHocPhan":"IR.019.04","tenHocPhan":"Nghiên cứu Trung Quốc","soThuTu":"2","thu":5,"ca":1,"phongHoc":"A504","category":"elective","courseKey":"elective:4","selectionKey":"elective:4","bundleId":"elective:4:2","rootGroup":"2","start":"15/02/2027","end":"","credits":3,"note":""},{"row":176,"maHocPhan":"IR.020.03","tenHocPhan":"Nghiên cứu Hoa Kỳ","soThuTu":"1","thu":2,"ca":1,"phongHoc":"A705","category":"elective","courseKey":"elective:5","selectionKey":"elective:5","bundleId":"elective:5:1","rootGroup":"1","start":"15/02/2027","end":"","credits":3,"note":""},{"row":177,"maHocPhan":"IR.020.03","tenHocPhan":"Nghiên cứu Hoa Kỳ","soThuTu":"2","thu":2,"ca":2,"phongHoc":"A705","category":"elective","courseKey":"elective:5","selectionKey":"elective:5","bundleId":"elective:5:2","rootGroup":"2","start":"15/02/2027","end":"","credits":3,"note":""},{"row":178,"maHocPhan":"IR.022.03","tenHocPhan":"Nghiên cứu EU","soThuTu":"1","thu":3,"ca":1,"phongHoc":"D101","category":"elective","courseKey":"elective:6","selectionKey":"elective:6","bundleId":"elective:6:1","rootGroup":"1","start":"15/02/2027","end":"","credits":3,"note":""},{"row":179,"maHocPhan":"IR.022.03","tenHocPhan":"Nghiên cứu EU","soThuTu":"2","thu":4,"ca":3,"phongHoc":"A705","category":"elective","courseKey":"elective:6","selectionKey":"elective:6","bundleId":"elective:6:2","rootGroup":"2","start":"15/02/2027","end":"","credits":3,"note":""},{"row":180,"maHocPhan":"IR.023.03","tenHocPhan":"Nghiên cứu Nga","soThuTu":"1","thu":5,"ca":1,"phongHoc":"D415","category":"elective","courseKey":"elective:7","selectionKey":"elective:7","bundleId":"elective:7:1","rootGroup":"1","start":"15/02/2027","end":"","credits":3,"note":""},{"row":181,"maHocPhan":"IR.023.03","tenHocPhan":"Nghiên cứu Nga","soThuTu":"2","thu":7,"ca":1,"phongHoc":"D101","category":"elective","courseKey":"elective:7","selectionKey":"elective:7","bundleId":"elective:7:2","rootGroup":"2","start":"15/02/2027","end":"","credits":3,"note":""},{"row":182,"maHocPhan":"IR.037.03","tenHocPhan":"Các Tổ chức phi chính phủ quốc tế và Quan hệ quốc tế","soThuTu":"1","thu":6,"ca":1,"phongHoc":"D101","category":"elective","courseKey":"elective:8","selectionKey":"elective:8","bundleId":"elective:8:1","rootGroup":"1","start":"15/02/2027","end":"","credits":3,"note":""},{"row":183,"maHocPhan":"IR.037.03","tenHocPhan":"Các Tổ chức phi chính phủ quốc tế và Quan hệ quốc tế","soThuTu":"2","thu":3,"ca":3,"phongHoc":"A400","category":"elective","courseKey":"elective:8","selectionKey":"elective:8","bundleId":"elective:8:2","rootGroup":"2","start":"15/02/2027","end":"","credits":3,"note":""},{"row":184,"maHocPhan":"FP.024.03","tenHocPhan":"Khoa học công nghệ trong QHQT","soThuTu":"1","thu":6,"ca":2,"phongHoc":"D101","category":"elective","courseKey":"elective:9","selectionKey":"elective:9","bundleId":"elective:9:1","rootGroup":"1","start":"15/02/2027","end":"","credits":3,"note":""},{"row":185,"maHocPhan":"FP.024.03","tenHocPhan":"Khoa học công nghệ trong QHQT","soThuTu":"2","thu":6,"ca":3,"phongHoc":"A702","category":"elective","courseKey":"elective:9","selectionKey":"elective:9","bundleId":"elective:9:2","rootGroup":"2","start":"15/02/2027","end":"","credits":3,"note":""},{"row":186,"maHocPhan":"FP.023.03","tenHocPhan":"Ngoại giao số trong quan hệ quốc tế hiện đại","soThuTu":"3","thu":7,"ca":3,"phongHoc":"A604","category":"elective","courseKey":"elective:10","selectionKey":"elective:10","bundleId":"elective:10:3","rootGroup":"3","start":"15/02/2027","end":"","credits":3,"note":""},{"row":187,"maHocPhan":"IR.036.03","tenHocPhan":"Chủ nghĩa dân tộc trong quan hệ quốc tế","soThuTu":"1","thu":3,"ca":2,"phongHoc":"HTB","category":"elective","courseKey":"elective:11","selectionKey":"elective:11","bundleId":"elective:11:1","rootGroup":"1","start":"15/02/2027","end":"","credits":3,"note":""},{"row":194,"maHocPhan":"E50.08.03","tenHocPhan":"Tiếng Anh chuyên ngành IV","soThuTu":"1.1","thu":5,"ca":1,"phongHoc":"A505","category":"required","courseKey":"required:1","selectionKey":"required:1","bundleId":"required:1:1","rootGroup":"1","start":"15/02/2027","end":"","credits":3,"note":""},{"row":195,"maHocPhan":"E50.08.03","tenHocPhan":"Tiếng Anh chuyên ngành IV","soThuTu":"1.2","thu":6,"ca":2,"phongHoc":"A505","category":"required","courseKey":"required:1","selectionKey":"required:1","bundleId":"required:1:1","rootGroup":"1","start":"15/02/2027","end":"","credits":3,"note":""},{"row":196,"maHocPhan":"E50.08.03","tenHocPhan":"Tiếng Anh chuyên ngành IV","soThuTu":"2.1","thu":5,"ca":1,"phongHoc":"A507","category":"required","courseKey":"required:1","selectionKey":"required:1","bundleId":"required:1:2","rootGroup":"2","start":"15/02/2027","end":"","credits":3,"note":""},{"row":197,"maHocPhan":"E50.08.03","tenHocPhan":"Tiếng Anh chuyên ngành IV","soThuTu":"2.2","thu":6,"ca":2,"phongHoc":"A507","category":"required","courseKey":"required:1","selectionKey":"required:1","bundleId":"required:1:2","rootGroup":"2","start":"15/02/2027","end":"","credits":3,"note":""},{"row":198,"maHocPhan":"E50.08.03","tenHocPhan":"Tiếng Anh chuyên ngành IV","soThuTu":"3.1","thu":5,"ca":1,"phongHoc":"A509","category":"required","courseKey":"required:1","selectionKey":"required:1","bundleId":"required:1:3","rootGroup":"3","start":"15/02/2027","end":"","credits":3,"note":""},{"row":199,"maHocPhan":"E50.08.03","tenHocPhan":"Tiếng Anh chuyên ngành IV","soThuTu":"3.2","thu":6,"ca":2,"phongHoc":"A509","category":"required","courseKey":"required:1","selectionKey":"required:1","bundleId":"required:1:3","rootGroup":"3","start":"15/02/2027","end":"","credits":3,"note":""},{"row":200,"maHocPhan":"E50.08.03","tenHocPhan":"Tiếng Anh chuyên ngành IV","soThuTu":"4.1","thu":5,"ca":1,"phongHoc":"A601","category":"required","courseKey":"required:1","selectionKey":"required:1","bundleId":"required:1:4","rootGroup":"4","start":"15/02/2027","end":"","credits":3,"note":""},{"row":201,"maHocPhan":"E50.08.03","tenHocPhan":"Tiếng Anh chuyên ngành IV","soThuTu":"4.2","thu":6,"ca":2,"phongHoc":"A601","category":"required","courseKey":"required:1","selectionKey":"required:1","bundleId":"required:1:4","rootGroup":"4","start":"15/02/2027","end":"","credits":3,"note":""},{"row":202,"maHocPhan":"E50.08.03","tenHocPhan":"Tiếng Anh chuyên ngành IV","soThuTu":"5.1","thu":4,"ca":1,"phongHoc":"A505","category":"required","courseKey":"required:1","selectionKey":"required:1","bundleId":"required:1:5","rootGroup":"5","start":"15/02/2027","end":"","credits":3,"note":""},{"row":203,"maHocPhan":"E50.08.03","tenHocPhan":"Tiếng Anh chuyên ngành IV","soThuTu":"5.2","thu":7,"ca":2,"phongHoc":"A503","category":"required","courseKey":"required:1","selectionKey":"required:1","bundleId":"required:1:5","rootGroup":"5","start":"15/02/2027","end":"","credits":3,"note":""},{"row":204,"maHocPhan":"E50.08.03","tenHocPhan":"Tiếng Anh chuyên ngành IV","soThuTu":"6.1","thu":4,"ca":1,"phongHoc":"A507","category":"required","courseKey":"required:1","selectionKey":"required:1","bundleId":"required:1:6","rootGroup":"6","start":"15/02/2027","end":"","credits":3,"note":""},{"row":205,"maHocPhan":"E50.08.03","tenHocPhan":"Tiếng Anh chuyên ngành IV","soThuTu":"6.2","thu":7,"ca":2,"phongHoc":"A507","category":"required","courseKey":"required:1","selectionKey":"required:1","bundleId":"required:1:6","rootGroup":"6","start":"15/02/2027","end":"","credits":3,"note":""},{"row":206,"maHocPhan":"E50.08.03","tenHocPhan":"Tiếng Anh chuyên ngành IV","soThuTu":"7.1","thu":4,"ca":1,"phongHoc":"A509","category":"required","courseKey":"required:1","selectionKey":"required:1","bundleId":"required:1:7","rootGroup":"7","start":"15/02/2027","end":"","credits":3,"note":""},{"row":207,"maHocPhan":"E50.08.03","tenHocPhan":"Tiếng Anh chuyên ngành IV","soThuTu":"7.2","thu":7,"ca":2,"phongHoc":"A509","category":"required","courseKey":"required:1","selectionKey":"required:1","bundleId":"required:1:7","rootGroup":"7","start":"15/02/2027","end":"","credits":3,"note":""},{"row":208,"maHocPhan":"E50.08.03","tenHocPhan":"Tiếng Anh chuyên ngành IV","soThuTu":"8.1","thu":4,"ca":1,"phongHoc":"A601","category":"required","courseKey":"required:1","selectionKey":"required:1","bundleId":"required:1:8","rootGroup":"8","start":"15/02/2027","end":"","credits":3,"note":""},{"row":209,"maHocPhan":"E50.08.03","tenHocPhan":"Tiếng Anh chuyên ngành IV","soThuTu":"8.2","thu":7,"ca":2,"phongHoc":"A601","category":"required","courseKey":"required:1","selectionKey":"required:1","bundleId":"required:1:8","rootGroup":"8","start":"15/02/2027","end":"","credits":3,"note":""},{"row":1004,"maHocPhan":"IE.942.03","tenHocPhan":"Kinh doanh quốc tế (bổ trợ)","soThuTu":"5","thu":2,"ca":3,"phongHoc":"A701","category":"supplementary","courseKey":"supplementary:1","selectionKey":"optional:supplementary","bundleId":"supplementary:1:5","rootGroup":"5","start":"15/02/2027","end":"","credits":3,"note":""},{"row":1005,"maHocPhan":"IE.942.03","tenHocPhan":"Kinh doanh quốc tế (bổ trợ)","soThuTu":"6","thu":5,"ca":3,"phongHoc":"A701","category":"supplementary","courseKey":"supplementary:1","selectionKey":"optional:supplementary","bundleId":"supplementary:1:6","rootGroup":"6","start":"15/02/2027","end":"","credits":3,"note":""},{"row":1006,"maHocPhan":"IE.942.03","tenHocPhan":"Kinh doanh quốc tế (bổ trợ)","soThuTu":"7","thu":3,"ca":2,"phongHoc":"A404","category":"supplementary","courseKey":"supplementary:1","selectionKey":"optional:supplementary","bundleId":"supplementary:1:7","rootGroup":"7","start":"15/02/2027","end":"","credits":3,"note":""},{"row":1007,"maHocPhan":"IE.942.03","tenHocPhan":"Kinh doanh quốc tế (bổ trợ)","soThuTu":"8","thu":6,"ca":1,"phongHoc":"A300","category":"supplementary","courseKey":"supplementary:1","selectionKey":"optional:supplementary","bundleId":"supplementary:1:8","rootGroup":"8","start":"15/02/2027","end":"","credits":3,"note":""},{"row":1008,"maHocPhan":"IE.906.03","tenHocPhan":"Quan hệ kinh tế quốc tế (bổ trợ)","soThuTu":"7","thu":4,"ca":4,"phongHoc":"A705","category":"supplementary","courseKey":"supplementary:2","selectionKey":"optional:supplementary","bundleId":"supplementary:2:7","rootGroup":"7","start":"15/02/2027","end":"","credits":3,"note":""},{"row":1009,"maHocPhan":"IE.906.03","tenHocPhan":"Quan hệ kinh tế quốc tế (bổ trợ)","soThuTu":"8","thu":6,"ca":4,"phongHoc":"A702","category":"supplementary","courseKey":"supplementary:2","selectionKey":"optional:supplementary","bundleId":"supplementary:2:8","rootGroup":"8","start":"15/02/2027","end":"","credits":3,"note":""},{"row":1010,"maHocPhan":"IE.906.03","tenHocPhan":"Quan hệ kinh tế quốc tế (bổ trợ)","soThuTu":"9","thu":5,"ca":2,"phongHoc":"A502","category":"supplementary","courseKey":"supplementary:2","selectionKey":"optional:supplementary","bundleId":"supplementary:2:9","rootGroup":"9","start":"15/02/2027","end":"","credits":3,"note":""},{"row":1011,"maHocPhan":"IE.906.03","tenHocPhan":"Quan hệ kinh tế quốc tế (bổ trợ)","soThuTu":"10","thu":7,"ca":1,"phongHoc":"A604","category":"supplementary","courseKey":"supplementary:2","selectionKey":"optional:supplementary","bundleId":"supplementary:2:10","rootGroup":"10","start":"15/02/2027","end":"","credits":3,"note":""},{"row":1012,"maHocPhan":"IL.983.03","tenHocPhan":"Luật hiến pháp Việt Nam và các nước (bổ trợ)","soThuTu":"1","thu":3,"ca":1,"phongHoc":"A300","category":"supplementary","courseKey":"supplementary:3","selectionKey":"optional:supplementary","bundleId":"supplementary:3:1","rootGroup":"1","start":"15/02/2027","end":"","credits":3,"note":""},{"row":1013,"maHocPhan":"IL.983.03","tenHocPhan":"Luật hiến pháp Việt Nam và các nước (bổ trợ)","soThuTu":"2","thu":5,"ca":3,"phongHoc":"D110","category":"supplementary","courseKey":"supplementary:3","selectionKey":"optional:supplementary","bundleId":"supplementary:3:2","rootGroup":"2","start":"15/02/2027","end":"","credits":3,"note":""},{"row":1014,"maHocPhan":"IL.005.03","tenHocPhan":"Công pháp quốc tế (bổ trợ)","soThuTu":"7","thu":2,"ca":3,"phongHoc":"A702","category":"supplementary","courseKey":"supplementary:4","selectionKey":"optional:supplementary","bundleId":"supplementary:4:7","rootGroup":"7","start":"15/02/2027","end":"","credits":3,"note":""},{"row":1015,"maHocPhan":"IL.005.03","tenHocPhan":"Công pháp quốc tế (bổ trợ)","soThuTu":"8","thu":4,"ca":2,"phongHoc":"HTB","category":"supplementary","courseKey":"supplementary:4","selectionKey":"optional:supplementary","bundleId":"supplementary:4:8","rootGroup":"8","start":"15/02/2027","end":"","credits":3,"note":""},{"row":1016,"maHocPhan":"IL.005.03","tenHocPhan":"Công pháp quốc tế (bổ trợ)","soThuTu":"9","thu":6,"ca":2,"phongHoc":"A702","category":"supplementary","courseKey":"supplementary:4","selectionKey":"optional:supplementary","bundleId":"supplementary:4:9","rootGroup":"9","start":"15/02/2027","end":"","credits":3,"note":""},{"row":1017,"maHocPhan":"IC.910.03","tenHocPhan":"Ngoại giao văn hóa","soThuTu":"1","thu":2,"ca":4,"phongHoc":"A701","category":"supplementary","courseKey":"supplementary:5","selectionKey":"optional:supplementary","bundleId":"supplementary:5:1","rootGroup":"1","start":"15/02/2027","end":"","credits":3,"note":""},{"row":1018,"maHocPhan":"IC.910.03","tenHocPhan":"Ngoại giao văn hóa","soThuTu":"2","thu":3,"ca":2,"phongHoc":"A604","category":"supplementary","courseKey":"supplementary:5","selectionKey":"optional:supplementary","bundleId":"supplementary:5:2","rootGroup":"2","start":"15/02/2027","end":"","credits":3,"note":""},{"row":1019,"maHocPhan":"IC.910.03","tenHocPhan":"Ngoại giao văn hóa","soThuTu":"3","thu":5,"ca":3,"phongHoc":"A604","category":"supplementary","courseKey":"supplementary:5","selectionKey":"optional:supplementary","bundleId":"supplementary:5:3","rootGroup":"3","start":"15/02/2027","end":"","credits":3,"note":""},{"row":1020,"maHocPhan":"IC.910.03","tenHocPhan":"Ngoại giao văn hóa","soThuTu":"4","thu":7,"ca":2,"phongHoc":"A604","category":"supplementary","courseKey":"supplementary:5","selectionKey":"optional:supplementary","bundleId":"supplementary:5:4","rootGroup":"4","start":"15/02/2027","end":"","credits":3,"note":""},{"row":1021,"maHocPhan":"IC.910.03","tenHocPhan":"Ngoại giao văn hóa","soThuTu":"5","thu":6,"ca":3,"phongHoc":"D110","category":"supplementary","courseKey":"supplementary:5","selectionKey":"optional:supplementary","bundleId":"supplementary:5:5","rootGroup":"5","start":"15/02/2027","end":"","credits":3,"note":""},{"row":1022,"maHocPhan":"IC.961.03","tenHocPhan":"Đại cương truyền thông quốc tế","soThuTu":"7","thu":7,"ca":3,"phongHoc":"A701","category":"supplementary","courseKey":"supplementary:6","selectionKey":"optional:supplementary","bundleId":"supplementary:6:7","rootGroup":"7","start":"15/02/2027","end":"","credits":3,"note":""},{"row":1023,"maHocPhan":"IC.961.03","tenHocPhan":"Đại cương truyền thông quốc tế","soThuTu":"8","thu":4,"ca":2,"phongHoc":"A404","category":"supplementary","courseKey":"supplementary:6","selectionKey":"optional:supplementary","bundleId":"supplementary:6:8","rootGroup":"8","start":"15/02/2027","end":"","credits":3,"note":""},{"row":1024,"maHocPhan":"IC.961.03","tenHocPhan":"Đại cương truyền thông quốc tế","soThuTu":"9","thu":3,"ca":4,"phongHoc":"A702","category":"supplementary","courseKey":"supplementary:6","selectionKey":"optional:supplementary","bundleId":"supplementary:6:9","rootGroup":"9","start":"15/02/2027","end":"","credits":3,"note":""},{"row":1025,"maHocPhan":"IC.961.03","tenHocPhan":"Đại cương truyền thông quốc tế","soThuTu":"10","thu":5,"ca":2,"phongHoc":"A701","category":"supplementary","courseKey":"supplementary:6","selectionKey":"optional:supplementary","bundleId":"supplementary:6:10","rootGroup":"10","start":"15/02/2027","end":"","credits":3,"note":""},{"row":1026,"maHocPhan":"E.057.03","tenHocPhan":"Kỹ năng làm việc nhóm","soThuTu":"1","thu":4,"ca":4,"phongHoc":"D108","category":"skill","courseKey":"skill:1","selectionKey":"optional:language-skill","bundleId":"skill:1:1","rootGroup":"1","start":"15/02/2027","end":"","credits":3,"note":""},{"row":1027,"maHocPhan":"E.043.03","tenHocPhan":"Kỹ năng viết học thuật","soThuTu":"1","thu":4,"ca":2,"phongHoc":"D109","category":"skill","courseKey":"skill:2","selectionKey":"optional:language-skill","bundleId":"skill:2:1","rootGroup":"1","start":"15/02/2027","end":"","credits":3,"note":""},{"row":1028,"maHocPhan":"E.024.03","tenHocPhan":"Kỹ năng thuyết trình","soThuTu":"5","thu":5,"ca":3,"phongHoc":"D106","category":"skill","courseKey":"skill:3","selectionKey":"optional:language-skill","bundleId":"skill:3:5","rootGroup":"5","start":"15/02/2027","end":"","credits":3,"note":""},{"row":1029,"maHocPhan":"E.024.03","tenHocPhan":"Kỹ năng thuyết trình","soThuTu":"6","thu":5,"ca":4,"phongHoc":"D106","category":"skill","courseKey":"skill:3","selectionKey":"optional:language-skill","bundleId":"skill:3:6","rootGroup":"6","start":"15/02/2027","end":"","credits":3,"note":""},{"row":1030,"maHocPhan":"E.024.03","tenHocPhan":"Kỹ năng thuyết trình","soThuTu":"7","thu":3,"ca":1,"phongHoc":"A303","category":"skill","courseKey":"skill:3","selectionKey":"optional:language-skill","bundleId":"skill:3:7","rootGroup":"7","start":"15/02/2027","end":"","credits":3,"note":""},{"row":1031,"maHocPhan":"E.024.03","tenHocPhan":"Kỹ năng thuyết trình","soThuTu":"8","thu":3,"ca":2,"phongHoc":"A303","category":"skill","courseKey":"skill:3","selectionKey":"optional:language-skill","bundleId":"skill:3:8","rootGroup":"8","start":"15/02/2027","end":"","credits":3,"note":""},{"row":1032,"maHocPhan":"E.024.03","tenHocPhan":"Kỹ năng thuyết trình","soThuTu":"9","thu":3,"ca":4,"phongHoc":"D208","category":"skill","courseKey":"skill:3","selectionKey":"optional:language-skill","bundleId":"skill:3:9","rootGroup":"9","start":"15/02/2027","end":"","credits":3,"note":""},{"row":1033,"maHocPhan":"E.024.03","tenHocPhan":"Kỹ năng thuyết trình","soThuTu":"10","thu":3,"ca":2,"phongHoc":"D106","category":"skill","courseKey":"skill:3","selectionKey":"optional:language-skill","bundleId":"skill:3:10","rootGroup":"10","start":"15/02/2027","end":"","credits":3,"note":""},{"row":1034,"maHocPhan":"E.024.03","tenHocPhan":"Kỹ năng thuyết trình","soThuTu":"11","thu":5,"ca":2,"phongHoc":"D107","category":"skill","courseKey":"skill:3","selectionKey":"optional:language-skill","bundleId":"skill:3:11","rootGroup":"11","start":"15/02/2027","end":"","credits":3,"note":""},{"row":1035,"maHocPhan":"E.041.03","tenHocPhan":"Kỹ năng tư duy phản biện","soThuTu":"1","thu":5,"ca":3,"phongHoc":"D107","category":"skill","courseKey":"skill:4","selectionKey":"optional:language-skill","bundleId":"skill:4:1","rootGroup":"1","start":"15/02/2027","end":"","credits":3,"note":""}];
+const $ = id => document.getElementById(id);
+const categories = {required:'Bắt buộc',elective:'Tự chọn chuyên ngành',supplementary:'Môn bổ trợ',skill:'Kỹ năng ngoại ngữ'};
+const courses = new Map(), bundles = new Map();
+for (const s of classData) {
+  if (!courses.has(s.courseKey)) courses.set(s.courseKey, {key:s.courseKey,name:s.tenHocPhan,category:s.category,bundles:[]});
+  if (!bundles.has(s.bundleId)) {
+    const b={id:s.bundleId,courseKey:s.courseKey,selectionKey:s.selectionKey,category:s.category,name:s.tenHocPhan,group:s.rootGroup,credits:s.credits,sessions:[],mask:0};
+    bundles.set(b.id,b);courses.get(s.courseKey).bundles.push(b);
+  }
+  const b=bundles.get(s.bundleId);
+  b.sessions.push(s);b.mask|=1<<((s.thu-2)*4+s.ca-1);
+}
+const courseList=[...courses.values()];
+const electiveCourses=courseList.filter(c=>c.category==='elective');
+const requiredCourses=courseList.filter(c=>c.category==='required');
+const selected = new Map(); // selectionKey -> whole bundle; paired sessions never separated
+let completed=new Set(), hideUnselected=false, warningTimer;
+const storageKey='qhqt51-planning-hk6-2026-27-v1'; // do not overwrite HK5 saved plans
+let plans={subjectPlans:{},schedulePlans:[],completed:[]};
+const slotElements=new Map();
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const times={1:'7:00 – 9:30',2:'9:45 – 12:15',3:'12:45 – 15:15',4:'15:30 – 18:00'};
+const selectedBundles=()=>[...selected.values()];
+const selectedSessions=()=>selectedBundles().flatMap(b=>b.sessions);
+const electiveCount=()=>selectedBundles().filter(b=>b.category==='elective').length;
+const completedElectiveCount=()=>electiveCourses.filter(c=>completed.has(c.key)).length;
+const effectiveElectiveCount=()=>electiveCount()+completedElectiveCount();
+const selectedIds=()=>new Set(selectedBundles().map(b=>b.id));
+const fixedMask=(except=null)=>selectedBundles().filter(b=>b.selectionKey!==except).reduce((m,b)=>m|b.mask,0);
+const building=room=>room==='HTB'?'A':String(room).trim().toUpperCase().charAt(0);
+function warn(msg){
+  $('warningMessage').textContent=msg;$('warningMessage').style.display='block';clearTimeout(warningTimer);
+  warningTimer=setTimeout(()=>$('warningMessage').style.display='none',4200);
+}
+function planMessage(msg){$('planningMessage').textContent=msg;$('planningMessage').style.display='block'}
+function hideResult(){$('recommendationResult').style.display='none';$('recommendationResult').classList.remove('error')}
+function currentIssues(){
+  const missing=requiredCourses.filter(c=>!completed.has(c.key)&&!selected.has(c.key)).map(c=>c.name);
+  if(effectiveElectiveCount()<4)missing.push('Còn thiếu '+(4-effectiveElectiveCount())+' môn tự chọn chuyên ngành');
+  return missing;
+}
+function validateBundle(b,selection=selected,replace=true){
+  if(completed.has(b.courseKey))return 'Môn này được đánh dấu đã học/học vượt.';
+  const other=[...selection.values()].filter(x=>!replace||x.selectionKey!==b.selectionKey);
+  if(b.category==='elective'&&!selection.has(b.selectionKey)&&other.filter(x=>x.category==='elective').length>=6)return 'Chỉ được chọn tối đa 6 môn tự chọn chuyên ngành trong học kỳ.';
+  if(other.some(x=>(x.mask&b.mask)!==0))return 'Nhóm này bị trùng ca với lớp đã chọn (kiểm tra tất cả buổi của nhóm).';
+  return null;
+}
+function pickBundle(b,{toggle=false,quiet=false}={}){
+  if(toggle&&selected.get(b.selectionKey)?.id===b.id){selected.delete(b.selectionKey);hideResult();render();return true;}
+  const err=validateBundle(b);
+  if(err){if(!quiet)warn(err);return false;}
+  selected.set(b.selectionKey,b);hideResult();render();return true;
+}
+function init(){
+  try{
+    const raw=JSON.parse(localStorage.getItem(storageKey)||'null');
+    if(raw&&typeof raw==='object'){
+      plans.subjectPlans=raw.subjectPlans&&typeof raw.subjectPlans==='object'?raw.subjectPlans:{};
+      plans.schedulePlans=Array.isArray(raw.schedulePlans)?raw.schedulePlans:[];
+      plans.completed=Array.isArray(raw.completed)?raw.completed:[];
+    }
+  }catch{}
+  completed=new Set(plans.completed.filter(k=>courses.has(k)));
+  for(const s of classData){
+    const b=bundles.get(s.bundleId),cell=$(`cell-${s.thu}-${s.ca}`);
+    if(!cell)continue;
+    const el=document.createElement('div');
+    el.className='class-slot '+(s.category==='supplementary'?'supplementary':s.category==='skill'?'language-skill':s.category==='elective'?'elective':'');
+    el.dataset.classInfo=JSON.stringify(s);
+    el.dataset.bundleId=b.id;el.dataset.courseKey=s.courseKey;
+    el.tabIndex=0;el.setAttribute('role','button');
+    el.innerHTML=`<span class="course-category">${categories[s.category]}</span><br><strong>${esc(s.tenHocPhan)}</strong><br>Mã HP: ${esc(s.maHocPhan)} · Nhóm ${esc(s.soThuTu)}<br>Phòng: ${esc(s.phongHoc)}${b.sessions.length>1?'<br><span class="paired-note">Chọn cả hai buổi cùng nhóm '+esc(b.group)+'</span>':''}${s.note?'<br><span class="course-note">'+esc(s.note)+'</span>':''}`;
+    el.addEventListener('click',()=>pickBundle(b,{toggle:true}));
+    el.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();pickBundle(b,{toggle:true});}});
+    cell.appendChild(el);
+    if(!slotElements.has(b.id))slotElements.set(b.id,[]);
+    slotElements.get(b.id).push(el);
+  }
+  for(const c of courseList){
+    const label=document.createElement('label');label.className='completed-course-option';
+    const cb=document.createElement('input');cb.type='checkbox';cb.className='completed-course-checkbox';cb.value=c.key;cb.checked=completed.has(c.key);
+    const text=document.createElement('span');text.textContent=c.name+' — '+categories[c.category];label.append(cb,text);$('completedCourseOptions').append(label);
+    cb.addEventListener('change',()=>{
+      if(cb.checked){completed.add(c.key);for(const [k,b] of selected)if(b.courseKey===c.key)selected.delete(k);}
+      else completed.delete(c.key);
+      plans.completed=[...completed];savePlans();hideResult();render();
     });
-
-    function initializeTimetable() {
-        classData.forEach(classInfo => {
-            const cell = document.getElementById(`cell-${classInfo.thu}-${classInfo.ca}`);
-            if (cell) {
-                const classSlot = document.createElement('div');
-                classSlot.className = 'class-slot';
-                classSlot.dataset.classInfo = JSON.stringify(classInfo);
-
-                if (classInfo.selectionKey === 'optional:supplementary') {
-                    classSlot.classList.add('supplementary');
-                } else if (classInfo.selectionKey === 'optional:language-skill') {
-                    classSlot.classList.add('language-skill');
-                }
-                
-                let displayText = `<span class="course-category">${classInfo.loaiHocPhan}</span><br>`;
-                displayText += `${classInfo.tenHocPhan}<br>`;
-                displayText += `(Mã HP: ${classInfo.maHocPhan} · Nhóm ${classInfo.soThuTu})<br>`;
-                displayText += `Phòng: ${classInfo.phongHoc}`;
-                if (classInfo.giangVien) {
-                    displayText += `<br>GV: ${classInfo.giangVien}`;
-                }
-                
-                classSlot.innerHTML = displayText;
-                classSlot.addEventListener('click', () => handleClassClick(classSlot, classInfo));
-                cell.appendChild(classSlot);
-            }
-        });
+  }
+  // Allow a specific supplementary/skills choice in addition to "any".
+  for(const c of courseList.filter(c=>c.category==='supplementary'||c.category==='skill')){
+    const opt=document.createElement('option');opt.value=c.key;opt.textContent=c.name;
+    $(c.category==='supplementary'?'supplementaryPreference':'languageSkillPreference').append(opt);
+  }
+  $('hideUnselectedBtn').addEventListener('click',()=>{hideUnselected=!hideUnselected;render()});
+  $('clearSelectionsBtn').addEventListener('click',()=>{selected.clear();hideUnselected=false;hideResult();render()});
+  $('exportBtn').addEventListener('click',exportSchedule);
+  $('recommendBtn').addEventListener('click',recommend);
+  $('saveSubjectPlansBtn').addEventListener('click',saveSubjectPlans);
+  $('saveSchedulePlanBtn').addEventListener('click',saveSchedule);
+  $('schedulePlanName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();saveSchedule()}});
+  $('subjectPlansList').addEventListener('click',handlePlanAction);
+  $('schedulePlansList').addEventListener('click',handlePlanAction);
+  document.querySelectorAll('.preference-field select,.preference-field input').forEach(e=>e.addEventListener('change',hideResult));
+  render();
+}
+function render(){
+  for(const [id,els] of slotElements){
+    const b=bundles.get(id),active=selected.get(b.selectionKey)?.id===id,done=completed.has(b.courseKey);
+    const err=!active&&!done?validateBundle(b):null;
+    for(const el of els){
+      el.classList.toggle('selected',active);el.classList.toggle('disabled',!!err);el.classList.toggle('completed-course',done);
+      el.style.display=done||(!active&&hideUnselected)?'none':'block';
+      el.setAttribute('aria-pressed',String(active));el.setAttribute('aria-disabled',String(!!err||done));
+      el.title=err|| (active?'Bấm để bỏ toàn bộ nhóm':`Chọn nhóm ${b.group}`);
     }
-
-    function initializeCompletedCourseOptions() {
-        const container = document.getElementById('completedCourseOptions');
-        const addedCourseKeys = new Set();
-
-        classData.forEach(course => {
-            const completionKey = getCourseCompletionKey(course);
-            if (addedCourseKeys.has(completionKey)) return;
-            addedCourseKeys.add(completionKey);
-
-            const label = document.createElement('label');
-            label.className = 'completed-course-option';
-
-            const checkbox = document.createElement('input');
-            checkbox.type = 'checkbox';
-            checkbox.className = 'completed-course-checkbox';
-            checkbox.value = completionKey;
-
-            const text = document.createElement('span');
-            text.textContent = completionKey === 'optional:language-skill'
-                ? 'Kỹ năng ngoại ngữ tự chọn'
-                : `${course.tenHocPhan} (${course.maHocPhan}) — ${course.loaiHocPhan}`;
-
-            label.appendChild(checkbox);
-            label.appendChild(text);
-            container.appendChild(label);
-        });
+  }
+  $('hideUnselectedBtn').textContent=hideUnselected?'Hiện tất cả lớp':'Ẩn lớp không chọn';
+  const picked=selectedBundles(),credits=picked.reduce((n,b)=>n+b.credits,0);
+  const requiredDone=requiredCourses.filter(c=>completed.has(c.key)||selected.has(c.key)).length;
+  $('courseProgress').innerHTML=`Bắt buộc: ${requiredDone}/2 · Tự chọn chuyên ngành: ${electiveCount()} đang chọn + ${completedElectiveCount()} đã học / 4 tối thiểu (tối đa 6 môn mới) · Tín chỉ đang chọn: ${credits}<small>${picked.length} học phần · ${selectedSessions().length} buổi/tuần · Bổ trợ: ${selected.has('optional:supplementary')?'1':'0'}/1 · Kỹ năng: ${selected.has('optional:language-skill')?'1':'0'}/1</small>`;
+  const rows=selectedSessions().sort((a,b)=>a.thu-b.thu||a.ca-b.ca);
+  let html='';
+  for(let d=2;d<=7;d++){
+    const day=rows.filter(s=>s.thu===d);if(!day.length)continue;
+    html+=`<div class="time-group"><div class="time-header">Thứ ${d}</div>${day.map(s=>`<div class="subject-item"><span class="course-category">${categories[s.category]}</span><br><strong>${esc(s.tenHocPhan)}</strong><br>Mã HP: ${esc(s.maHocPhan)} · Nhóm ${esc(s.soThuTu)}<br>Ca ${s.ca} (${times[s.ca]}) · Phòng ${esc(s.phongHoc)}<br>Bắt đầu: ${esc(s.start)}${s.end?' · Kết thúc: '+esc(s.end):''}</div>`).join('')}</div>`;
+  }
+  $('organizedList').innerHTML=html||'<div class="notice">Chưa có lớp nào được chọn</div>';
+  const miss=currentIssues(),message=$('missingSubjects');
+  message.style.display='block';message.classList.toggle('good',!miss.length);
+  message.innerHTML=miss.length?`<strong>Chưa đáp ứng yêu cầu:</strong><ul>${miss.map(m=>'<li>'+esc(m)+'</li>').join('')}</ul>`:'<strong>✓ Đã đủ các môn bắt buộc và số môn tự chọn tối thiểu.</strong>';
+  renderPlans();
+}
+function preferences(){
+  return {target:Number($('electiveTarget').value),density:$('densityPreference').value,building:$('buildingPreference').value,time:$('timePreference').value,avoidSaturday:$('avoidSaturdayPreference').checked,supplementary:$('supplementaryPreference').value,skill:$('languageSkillPreference').value};
+}
+function score(mask,mismatch,p){
+  let days=0,spread=0,saturday=0,start=0,gaps=0,exact=0;
+  const target=p.time==='early'?1:p.time==='late'?2:null;
+  for(let d=0;d<6;d++){
+    const cs=[];for(let i=0;i<4;i++)if(mask&(1<<(4*d+i)))cs.push(i+1);
+    if(!cs.length)continue;
+    days++;spread+=cs.length*cs.length;if(d===5)saturday=cs.length;
+    if(target!==null){start+=Math.abs(cs[0]-target);if(cs[0]===target)exact++;}
+    gaps+=cs[cs.length-1]-cs[0]+1-cs.length;
+  }
+  return {vector:[p.avoidSaturday?saturday:0,p.density==='compact'?days:spread,mismatch,start,gaps],days,saturday,start,gaps,exact};
+}
+function better(a,b){if(!b)return true;for(let i=0;i<a.vector.length;i++){if(a.vector[i]!==b.vector[i])return a.vector[i]<b.vector[i]}return false}
+// Search grouped alternatives with exactly one bundle per required course and exactly the needed count of electives.
+// For identical occupied slots and elective count, a smaller building penalty dominates all later score criteria.
+function findBestRecommendation(p,fixed=selectedBundles(),done=completed){
+  const fixedKeys=new Set(fixed.map(b=>b.selectionKey)),fixedElective=fixed.filter(b=>b.category==='elective').length;
+  const doneElective=electiveCourses.filter(c=>done.has(c.key)).length;
+  const target=Math.max(0,Math.min(6,Math.max(p.target,doneElective+fixedElective))-doneElective-fixedElective);
+  if(fixedElective+target>6)return null;
+  const groups=requiredCourses.filter(c=>!done.has(c.key)&&!fixedKeys.has(c.key)).map(c=>({kind:'must',options:c.bundles}));
+  const electiveGroups=electiveCourses.filter(c=>!done.has(c.key)&&!fixedKeys.has(c.key)).map(c=>({kind:'elective',options:c.bundles}));
+  // fewer options first for required; electives keep original order for deterministic tie breaking
+  groups.sort((a,b)=>a.options.length-b.options.length);
+  groups.push(...electiveGroups);
+  for(const [cat,key,choice] of [['supplementary','optional:supplementary',p.supplementary],['skill','optional:language-skill',p.skill]]){
+    if(choice==='none'||fixedKeys.has(key))continue;
+    const options=courseList.filter(c=>c.category===cat&&!done.has(c.key)&&(choice==='any'||c.key===choice)).flatMap(c=>c.bundles);
+    groups.push({kind:'must',options});
+  }
+  if(groups.some(g=>g.kind==='must'&&!g.options.length)||electiveGroups.length<target)return null;
+  let mask=0,baseMismatch=0;
+  const penalty=b=>p.building==='any'?0:b.sessions.filter(s=>building(s.phongHoc)!==p.building).length;
+  for(const b of fixed){if(mask&b.mask)return null;mask|=b.mask;baseMismatch+=penalty(b)}
+  const remaining=new Array(groups.length+1).fill(0);
+  for(let i=groups.length-1;i>=0;i--)remaining[i]=remaining[i+1]+(groups[i].kind==='elective'?1:0);
+  const memo=groups.map(()=>new Map());const path=[...fixed];let best=null;
+  function search(i,occupied,count,mismatch){
+    if(count>target||count+remaining[i]<target)return;
+    if(i===groups.length){
+      if(count===target){const v=score(occupied,mismatch,p);if(better(v,best?.score))best={bundles:[...path],score:v,target:doneElective+fixedElective+target};}
+      return;
     }
-
-    function getCompletedCourseKeys() {
-        return new Set(
-            Array.from(
-                document.querySelectorAll('.completed-course-checkbox:checked')
-            ).map(checkbox => checkbox.value)
-        );
+    const mk=occupied*8+count;
+    if(memo[i].has(mk)&&memo[i].get(mk)<=mismatch)return;
+    memo[i].set(mk,mismatch);
+    const g=groups[i],isElective=g.kind==='elective';
+    if(isElective)search(i+1,occupied,count,mismatch);
+    if(isElective&&count===target)return;
+    for(const b of g.options){
+      if(occupied&b.mask)continue;
+      path.push(b);search(i+1,occupied|b.mask,count+(isElective?1:0),mismatch+penalty(b));path.pop();
     }
-
-    function getCourseCompletionKey(classInfo) {
-        return classInfo.selectionKey === 'optional:language-skill'
-            ? 'optional:language-skill'
-            : classInfo.maHocPhan;
+  }
+  search(0,mask,0,baseMismatch);return best;
+}
+function recommend(){
+  const p=preferences(),before=selectedBundles(),beforeIds=new Set(before.map(b=>b.id)),result=$('recommendationResult'),btn=$('recommendBtn');
+  btn.disabled=true;btn.textContent='Đang tìm lịch...';result.style.display='block';result.classList.remove('error');result.textContent='Đang so sánh các nhóm, kiểm tra toàn bộ các buổi...';
+  setTimeout(()=>{
+    try{
+      const recommendation=findBestRecommendation(p,before);
+      if(!recommendation){result.classList.add('error');result.textContent='Không có lịch đủ môn với các nhóm đang giữ và tiêu chí đã chọn. Hãy thử thay đổi một nhóm hoặc giảm số môn tự chọn/bổ trợ.';return;}
+      for(const b of recommendation.bundles)selected.set(b.selectionKey,b);
+      render();
+      const add=recommendation.bundles.filter(b=>!beforeIds.has(b.id));
+      result.innerHTML=`<h3>Đã giữ ${before.length} học phần và gợi ý ${add.length} học phần mới</h3><p>${recommendation.score.days} ngày học · ${electiveCount()} tự chọn đang đăng ký · ${completedElectiveCount()} tự chọn đã học · ${selectedSessions().length} buổi/tuần. Tất cả nhóm được giữ nguyên và không trùng ca.</p><div class="recommendation-metrics"><div class="recommendation-metric"><strong>Môn được gợi ý</strong>${add.map(b=>esc(b.name)+' (nhóm '+esc(b.group)+')').join('<br>')||'Không thiếu'}</div><div class="recommendation-metric"><strong>Thứ 7</strong>${recommendation.score.saturday} buổi</div><div class="recommendation-metric"><strong>Tổng tín chỉ đang chọn</strong>${selectedBundles().reduce((n,b)=>n+b.credits,0)}</div><div class="recommendation-metric"><strong>Ca trống trong ngày</strong>${recommendation.score.gaps} ca</div></div>`;
+    }catch(e){console.error(e);result.classList.add('error');result.textContent='Không thể tạo lịch. Vui lòng thử lại.'}finally{btn.disabled=false;btn.textContent='Gợi ý phần còn thiếu'}
+  },0);
+}
+function savePlans(){try{localStorage.setItem(storageKey,JSON.stringify(plans));return true}catch{return false}}
+function saveSubjectPlans(){
+  if(!selected.size){planMessage('Hãy chọn ít nhất một học phần.');return}
+  let n=0;for(const b of selectedBundles()){
+    const a=Array.isArray(plans.subjectPlans[b.courseKey])?plans.subjectPlans[b.courseKey]:[];
+    if(!a.includes(b.id)){a.push(b.id);n++}plans.subjectPlans[b.courseKey]=a;
+  }
+  const saved=savePlans();renderPlans();planMessage(saved?`Đã lưu ${n} nhóm mới (mỗi nhóm gồm đầy đủ các buổi).`:'Không thể lưu trên thiết bị này.');
+}
+function saveSchedule(){
+  if(!selected.size){planMessage('Hãy chọn ít nhất một học phần.');return}
+  const name=$('schedulePlanName').value.trim()||'Phương án '+(plans.schedulePlans.length+1);
+  plans.schedulePlans.push({id:'p'+Date.now()+'-'+Math.random().toString(36).slice(2,7),name,bundles:[...selectedIds()]});
+  $('schedulePlanName').value='';const saved=savePlans();renderPlans();planMessage(saved?'Đã lưu “'+name+'”.':'Không thể lưu trên thiết bị này.');
+}
+function renderPlans(){
+  const entries=Object.entries(plans.subjectPlans).filter(([k,v])=>courses.has(k)&&Array.isArray(v)).map(([k,ids])=>({course:courses.get(k),options:[...new Set(ids)].map(id=>bundles.get(id)).filter(b=>b?.courseKey===k)})).filter(e=>e.options.length);
+  $('subjectPlansList').innerHTML=entries.map(({course,options})=>`<div class="subject-plan-card"><div class="plan-card-header"><strong>${esc(course.name)}</strong><span class="plan-card-meta">${options.length} phương án nhóm</span></div>${options.map(b=>`<div class="subject-plan-option"><span>Nhóm ${esc(b.group)} · ${b.sessions.map(s=>`Thứ ${s.thu} ca ${s.ca} (${esc(s.phongHoc)})`).join(' + ')}</span><div class="plan-card-actions"><button type="button" class="action-button outline small" data-action="apply-subject" data-id="${esc(b.id)}" ${completed.has(b.courseKey)?'disabled':''}>Chọn nhóm này</button><button type="button" class="action-button secondary small" data-action="delete-subject" data-id="${esc(b.id)}">Xóa</button></div></div>`).join('')}</div>`).join('')||'<div class="plan-empty">Chưa có phương án cho từng môn.</div>';
+  $('schedulePlansList').innerHTML=plans.schedulePlans.filter(p=>p&&Array.isArray(p.bundles)).map(p=>{
+    const bs=p.bundles.map(id=>bundles.get(id)).filter(Boolean);
+    return `<div class="schedule-plan-card"><div class="plan-card-header"><div><strong>${esc(p.name)}</strong><div class="plan-card-meta">${bs.length} môn · ${new Set(bs.flatMap(b=>b.sessions.map(s=>s.thu))).size} ngày học</div></div><div class="plan-card-actions"><button class="action-button outline small" data-action="apply-schedule" data-id="${esc(p.id)}">Áp dụng</button><button class="action-button secondary small" data-action="delete-schedule" data-id="${esc(p.id)}">Xóa</button></div></div><div class="plan-card-meta">${bs.map(b=>esc(b.name)+' — nhóm '+esc(b.group)).join(' · ')}</div></div>`;
+  }).join('')||'<div class="plan-empty">Chưa có phương án tổng thể.</div>';
+}
+function handlePlanAction(e){
+  const btn=e.target.closest('[data-action]');if(!btn)return;
+  const {action,id}=btn.dataset;
+  if(action==='apply-subject'){const b=bundles.get(id);if(b&&pickBundle(b))planMessage('Đã áp dụng nhóm '+b.group+' gồm '+b.sessions.length+' buổi.');}
+  else if(action==='delete-subject'){const b=bundles.get(id);if(b){plans.subjectPlans[b.courseKey]=(plans.subjectPlans[b.courseKey]||[]).filter(x=>x!==id);savePlans();renderPlans();planMessage('Đã xóa phương án nhóm.');}}
+  else if(action==='delete-schedule'){plans.schedulePlans=plans.schedulePlans.filter(x=>x.id!==id);savePlans();renderPlans();planMessage('Đã xóa phương án.');}
+  else if(action==='apply-schedule'){
+    const p=plans.schedulePlans.find(x=>x.id===id);if(!p)return;
+    const next=new Map();
+    for(const bid of p.bundles){const b=bundles.get(bid);if(!b||completed.has(b.courseKey))continue;
+      if(next.has(b.selectionKey)||validateBundle(b,next,false)){planMessage('Phương án không hợp lệ hoặc bị trùng lịch. Giữ nguyên lịch hiện tại.');return}
+      next.set(b.selectionKey,b);
     }
+    selected.clear();for(const [k,b] of next)selected.set(k,b);
+    hideUnselected=false;hideResult();render();planMessage('Đã áp dụng “'+p.name+'”.');
+  }
+}
+function exportSchedule(){
+  const bs=selectedBundles(),issues=currentIssues();
+  if(!bs.length){warn('Chưa có môn để xuất lịch.');return;}
+  const content=['THỜI KHÓA BIỂU QHQT51 – HỌC KỲ 6 (2026–2027)','Không phải xác nhận đăng ký chính thức.',`Số học phần: ${bs.length} | Tín chỉ: ${bs.reduce((n,b)=>n+b.credits,0)} | Tự chọn: ${electiveCount()} đang chọn + ${completedElectiveCount()} đã học`,issues.length?'CHƯA ĐỦ: '+issues.join('; '):'Đã đủ yêu cầu tối thiểu.',''];
+  const rows=selectedSessions().sort((a,b)=>a.thu-b.thu||a.ca-b.ca);
+  for(let d=2;d<=7;d++){const day=rows.filter(s=>s.thu===d);if(!day.length)continue;content.push('Thứ '+d+':');for(const s of day)content.push(`- ${s.tenHocPhan} (${s.maHocPhan}), nhóm ${s.soThuTu} | Ca ${s.ca} (${times[s.ca]}) | ${s.phongHoc} | Bắt đầu ${s.start}${s.end?' – '+s.end:''}${s.note?' | '+s.note:''}`);content.push('')}
+  const url=URL.createObjectURL(new Blob(['\uFEFF'+content.join('\n')],{type:'text/plain;charset=utf-8'}));
+  const a=document.createElement('a');a.href=url;a.download='TKB-QHQT51-HK6.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+document.addEventListener('DOMContentLoaded',init);
 
-    function isClassCompleted(classInfo, completedCourseKeys) {
-        return completedCourseKeys.has(classInfo.maHocPhan)
-            || completedCourseKeys.has(classInfo.selectionKey);
-    }
-
-    function applyCompletedCourseVisibility() {
-        const completedCourseKeys = getCompletedCourseKeys();
-
-        document.querySelectorAll('.class-slot').forEach(element => {
-            const classInfo = JSON.parse(element.dataset.classInfo);
-            const isCompleted = isClassCompleted(classInfo, completedCourseKeys);
-            element.classList.toggle('completed-course', isCompleted);
-
-            if (isCompleted) {
-                element.classList.remove('selected', 'disabled');
-                const remainingSelectedClasses = (
-                    selectedClasses.get(classInfo.selectionKey) || []
-                ).filter(
-                    selectedClass => !isClassCompleted(
-                        selectedClass,
-                        completedCourseKeys
-                    )
-                );
-                if (remainingSelectedClasses.length > 0) {
-                    selectedClasses.set(
-                        classInfo.selectionKey,
-                        remainingSelectedClasses
-                    );
-                } else {
-                    selectedClasses.delete(classInfo.selectionKey);
-                }
-            } else {
-                element.style.display = isHidingUnselected
-                    && !element.classList.contains('selected')
-                    ? 'none'
-                    : 'block';
-            }
-        });
-
-        updateSelectedClassesList();
-        updateConflicts();
-        checkMissingSubjects();
-    }
-
-    function getClassIdentity(classInfo) {
-        return [
-            classInfo.maHocPhan,
-            classInfo.soThuTu,
-            classInfo.thu,
-            classInfo.ca
-        ].join('|');
-    }
-
-    function getPlanningCourseKey(classInfo) {
-        return classInfo.selectionKey === 'optional:language-skill'
-            ? 'optional:language-skill'
-            : classInfo.maHocPhan;
-    }
-
-    function getClassReference(classInfo) {
-        return {
-            maHocPhan: classInfo.maHocPhan,
-            soThuTu: classInfo.soThuTu,
-            thu: classInfo.thu,
-            ca: classInfo.ca
-        };
-    }
-
-    function resolveClassReference(reference) {
-        return classData.find(classInfo =>
-            classInfo.maHocPhan === reference.maHocPhan
-            && classInfo.soThuTu === reference.soThuTu
-            && classInfo.thu === reference.thu
-            && classInfo.ca === reference.ca
-        ) || null;
-    }
-
-    function getClassByIdentity(identity) {
-        return classData.find(
-            classInfo => getClassIdentity(classInfo) === identity
-        ) || null;
-    }
-
-    function getSelectedClassesArray() {
-        return Array.from(selectedClasses.values()).flat();
-    }
-
-    function escapeHtml(value) {
-        return String(value)
-            .replaceAll('&', '&amp;')
-            .replaceAll('<', '&lt;')
-            .replaceAll('>', '&gt;')
-            .replaceAll('"', '&quot;')
-            .replaceAll("'", '&#039;');
-    }
-
-    function loadPlanningState() {
-        try {
-            const storedState = localStorage.getItem(planningStorageKey);
-            if (!storedState) return;
-
-            const parsedState = JSON.parse(storedState);
-            const normalizedSubjectPlans = {};
-
-            Object.entries(parsedState.subjectPlans || {}).forEach(
-                ([_courseCode, references]) => {
-                    if (!Array.isArray(references)) return;
-                    references
-                        .map(resolveClassReference)
-                        .filter(Boolean)
-                        .forEach(classInfo => {
-                            const planningCourseKey = getPlanningCourseKey(classInfo);
-                            const storedReferences = (
-                                normalizedSubjectPlans[planningCourseKey] || []
-                            );
-                            const classIdentity = getClassIdentity(classInfo);
-                            const alreadyStored = storedReferences.some(reference => {
-                                const storedClass = resolveClassReference(reference);
-                                return storedClass
-                                    && getClassIdentity(storedClass) === classIdentity;
-                            });
-
-                            if (!alreadyStored) {
-                                storedReferences.push(getClassReference(classInfo));
-                                normalizedSubjectPlans[planningCourseKey] = storedReferences;
-                            }
-                        });
-                }
-            );
-
-            const normalizedSchedulePlans = Array.isArray(parsedState.schedulePlans)
-                ? parsedState.schedulePlans
-                    .map(plan => ({
-                        id: String(plan.id || ''),
-                        name: String(plan.name || 'Phương án'),
-                        savedAt: String(plan.savedAt || ''),
-                        classes: Array.isArray(plan.classes)
-                            ? plan.classes
-                                .map(resolveClassReference)
-                                .filter(Boolean)
-                                .map(getClassReference)
-                            : []
-                    }))
-                    .filter(plan => plan.id && plan.classes.length > 0)
-                : [];
-
-            planningState = {
-                subjectPlans: normalizedSubjectPlans,
-                schedulePlans: normalizedSchedulePlans
-            };
-        } catch (error) {
-            planningState = {
-                subjectPlans: {},
-                schedulePlans: []
-            };
-        }
-    }
-
-    function persistPlanningState() {
-        try {
-            localStorage.setItem(planningStorageKey, JSON.stringify(planningState));
-            return true;
-        } catch (error) {
-            return false;
-        }
-    }
-
-    function showPlanningMessage(message) {
-        const messageBox = document.getElementById('planningMessage');
-        messageBox.textContent = message;
-        messageBox.style.display = 'block';
-    }
-
-    function findClassSlotElement(classInfo) {
-        return Array.from(document.querySelectorAll('.class-slot')).find(element => {
-            const slotInfo = JSON.parse(element.dataset.classInfo);
-            return getClassIdentity(slotInfo) === getClassIdentity(classInfo);
-        }) || null;
-    }
-
-    function hasTimeConflictOutsideSelection(classInfo) {
-        let hasConflict = false;
-
-        selectedClasses.forEach((classes, selectionKey) => {
-            if (selectionKey === classInfo.selectionKey) return;
-            classes.forEach(selectedClass => {
-                if (
-                    selectedClass.thu === classInfo.thu
-                    && selectedClass.ca === classInfo.ca
-                ) {
-                    hasConflict = true;
-                }
-            });
-        });
-
-        return hasConflict;
-    }
-
-    function selectPlannedClass(classInfo) {
-        if (isClassCompleted(classInfo, getCompletedCourseKeys())) {
-            showPlanningMessage('Môn này đang được đánh dấu đã học/học vượt.');
-            return false;
-        }
-
-        if (hasTimeConflictOutsideSelection(classInfo)) {
-            showWarning('Lớp trong phương án bị trùng thời gian với lớp đang chọn');
-            showPlanningMessage('Không thể áp dụng lớp này vì bị trùng ca.');
-            return false;
-        }
-
-        document.querySelectorAll('.class-slot.selected').forEach(element => {
-            const selectedInfo = JSON.parse(element.dataset.classInfo);
-            if (selectedInfo.selectionKey === classInfo.selectionKey) {
-                element.classList.remove('selected');
-            }
-        });
-
-        selectedClasses.delete(classInfo.selectionKey);
-        const matchingSlot = findClassSlotElement(classInfo);
-        if (!matchingSlot) {
-            showPlanningMessage('Không tìm thấy lớp này trong dữ liệu hiện tại.');
-            return false;
-        }
-
-        matchingSlot.classList.remove('disabled');
-        matchingSlot.classList.add('selected');
-        matchingSlot.style.display = 'block';
-        selectedClasses.set(classInfo.selectionKey, [classInfo]);
-        updateSelectedClassesList();
-        updateConflicts();
-        checkMissingSubjects();
-        hideRecommendationResult();
-        return true;
-    }
-
-    function saveCurrentSubjectPlans() {
-        const currentClasses = getSelectedClassesArray();
-        if (currentClasses.length === 0) {
-            showPlanningMessage('Hãy chọn ít nhất một lớp trên bảng trước khi lưu.');
-            return;
-        }
-
-        let addedCount = 0;
-        currentClasses.forEach(classInfo => {
-            const courseCode = getPlanningCourseKey(classInfo);
-            const references = planningState.subjectPlans[courseCode] || [];
-            const identity = getClassIdentity(classInfo);
-            const alreadySaved = references.some(reference => {
-                const savedClass = resolveClassReference(reference);
-                return savedClass && getClassIdentity(savedClass) === identity;
-            });
-
-            if (!alreadySaved) {
-                references.push(getClassReference(classInfo));
-                planningState.subjectPlans[courseCode] = references;
-                addedCount += 1;
-            }
-        });
-
-        persistPlanningState();
-        renderPlanningState();
-        showPlanningMessage(
-            addedCount > 0
-                ? `Đã lưu ${addedCount} phương án lớp mới.`
-                : 'Các lớp đang chọn đã có trong danh sách phương án.'
-        );
-    }
-
-    function deleteSubjectPlan(courseCode, classIdentity) {
-        const remainingReferences = (
-            planningState.subjectPlans[courseCode] || []
-        ).filter(reference => {
-            const classInfo = resolveClassReference(reference);
-            return classInfo && getClassIdentity(classInfo) !== classIdentity;
-        });
-
-        if (remainingReferences.length > 0) {
-            planningState.subjectPlans[courseCode] = remainingReferences;
-        } else {
-            delete planningState.subjectPlans[courseCode];
-        }
-
-        persistPlanningState();
-        renderPlanningState();
-        showPlanningMessage('Đã xóa phương án lớp.');
-    }
-
-    function saveCurrentSchedulePlan() {
-        const currentClasses = getSelectedClassesArray();
-        if (currentClasses.length === 0) {
-            showPlanningMessage('Hãy chọn ít nhất một lớp trước khi lưu phương án tổng thể.');
-            return;
-        }
-
-        const nameInput = document.getElementById('schedulePlanName');
-        const fallbackName = `Phương án ${planningState.schedulePlans.length + 1}`;
-        const planName = nameInput.value.trim() || fallbackName;
-        const planId = `plan-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
-
-        planningState.schedulePlans.push({
-            id: planId,
-            name: planName,
-            savedAt: new Date().toISOString(),
-            classes: currentClasses.map(getClassReference)
-        });
-
-        nameInput.value = '';
-        persistPlanningState();
-        renderPlanningState();
-        showPlanningMessage(`Đã lưu “${planName}”.`);
-    }
-
-    function applySchedulePlan(planId) {
-        const plan = planningState.schedulePlans.find(item => item.id === planId);
-        if (!plan) return;
-
-        const completedCourseCodes = getCompletedCourseKeys();
-        const classes = plan.classes
-            .map(resolveClassReference)
-            .filter(Boolean)
-            .filter(classInfo => !isClassCompleted(classInfo, completedCourseCodes));
-        const occupiedSlots = new Set();
-        const hasConflict = classes.some(classInfo => {
-            const slotKey = `${classInfo.thu}-${classInfo.ca}`;
-            if (occupiedSlots.has(slotKey)) return true;
-            occupiedSlots.add(slotKey);
-            return false;
-        });
-
-        if (hasConflict) {
-            showPlanningMessage('Phương án này có lớp trùng ca và không thể áp dụng.');
-            return;
-        }
-
-        resetSelectionState();
-        classes.forEach(classInfo => {
-            const matchingSlot = findClassSlotElement(classInfo);
-            if (!matchingSlot) return;
-            matchingSlot.classList.add('selected');
-            matchingSlot.style.display = 'block';
-            selectedClasses.set(classInfo.selectionKey, [classInfo]);
-        });
-
-        updateSelectedClassesList();
-        updateConflicts();
-        checkMissingSubjects();
-        hideRecommendationResult();
-
-        const skippedCount = plan.classes.length - classes.length;
-        showPlanningMessage(
-            skippedCount > 0
-                ? `Đã áp dụng “${plan.name}”; bỏ qua ${skippedCount} môn đã học/học vượt.`
-                : `Đã áp dụng “${plan.name}”.`
-        );
-    }
-
-    function deleteSchedulePlan(planId) {
-        const plan = planningState.schedulePlans.find(item => item.id === planId);
-        planningState.schedulePlans = planningState.schedulePlans.filter(
-            item => item.id !== planId
-        );
-        persistPlanningState();
-        renderPlanningState();
-        showPlanningMessage(
-            plan ? `Đã xóa “${plan.name}”.` : 'Đã xóa phương án.'
-        );
-    }
-
-    function renderPlanningState() {
-        const subjectList = document.getElementById('subjectPlansList');
-        const completedCourseCodes = getCompletedCourseKeys();
-        const subjectEntries = Object.entries(planningState.subjectPlans)
-            .map(([courseCode, references]) => ({
-                courseCode,
-                classes: references.map(resolveClassReference).filter(Boolean)
-            }))
-            .filter(entry => entry.classes.length > 0);
-
-        if (subjectEntries.length === 0) {
-            subjectList.innerHTML = `
-                <div class="plan-empty">
-                    Chưa có phương án cho từng môn. Chọn một lớp rồi bấm “Lưu các lớp đang chọn”.
-                </div>
-            `;
-        } else {
-            subjectList.innerHTML = subjectEntries.map(entry => {
-                const course = entry.classes[0];
-                const isLanguageSkillPlan = (
-                    entry.courseCode === 'optional:language-skill'
-                );
-                const displayName = isLanguageSkillPlan
-                    ? 'Kỹ năng ngoại ngữ tự chọn'
-                    : course.tenHocPhan;
-                const isCompleted = entry.classes.every(
-                    classInfo => isClassCompleted(classInfo, completedCourseCodes)
-                );
-                const options = entry.classes.map(classInfo => {
-                    const identity = getClassIdentity(classInfo);
-                    return `
-                        <div class="subject-plan-option">
-                            <span>
-                                ${isLanguageSkillPlan
-                                    ? `${escapeHtml(classInfo.tenHocPhan)} · `
-                                    : ''}
-                                Nhóm ${escapeHtml(classInfo.soThuTu)} ·
-                                Thứ ${classInfo.thu}, Ca ${classInfo.ca} ·
-                                ${escapeHtml(classInfo.phongHoc)}
-                            </span>
-                            <div class="plan-card-actions">
-                                <button
-                                    class="action-button outline small"
-                                    type="button"
-                                    data-plan-action="apply-subject"
-                                    data-class-identity="${escapeHtml(identity)}"
-                                    ${isCompleted ? 'disabled' : ''}
-                                >Chọn lớp này</button>
-                                <button
-                                    class="action-button secondary small"
-                                    type="button"
-                                    data-plan-action="delete-subject"
-                                    data-course-code="${escapeHtml(entry.courseCode)}"
-                                    data-class-identity="${escapeHtml(identity)}"
-                                >Xóa</button>
-                            </div>
-                        </div>
-                    `;
-                }).join('');
-
-                return `
-                    <div class="subject-plan-card">
-                        <div class="plan-card-header">
-                            <strong>${escapeHtml(displayName)}</strong>
-                            <span class="plan-card-meta">
-                                ${entry.classes.length} lựa chọn${isCompleted ? ' · Đã học/học vượt' : ''}
-                            </span>
-                        </div>
-                        ${options}
-                    </div>
-                `;
-            }).join('');
-        }
-
-        const scheduleList = document.getElementById('schedulePlansList');
-        if (planningState.schedulePlans.length === 0) {
-            scheduleList.innerHTML = `
-                <div class="plan-empty">
-                    Chưa có phương án tổng thể. Đặt tên và lưu thời khóa biểu đang chọn.
-                </div>
-            `;
-        } else {
-            scheduleList.innerHTML = planningState.schedulePlans.map(plan => {
-                const classes = plan.classes.map(resolveClassReference).filter(Boolean);
-                const dayCount = new Set(classes.map(classInfo => classInfo.thu)).size;
-                const classSummary = classes
-                    .map(classInfo =>
-                        `${escapeHtml(classInfo.tenHocPhan)} — nhóm ${escapeHtml(classInfo.soThuTu)}`
-                    )
-                    .join(' · ');
-
-                return `
-                    <div class="schedule-plan-card">
-                        <div class="plan-card-header">
-                            <div>
-                                <strong>${escapeHtml(plan.name)}</strong>
-                                <div class="plan-card-meta">
-                                    ${classes.length} lớp · ${dayCount} ngày học
-                                </div>
-                            </div>
-                            <div class="plan-card-actions">
-                                <button
-                                    class="action-button outline small"
-                                    type="button"
-                                    data-plan-action="apply-schedule"
-                                    data-plan-id="${escapeHtml(plan.id)}"
-                                >Áp dụng</button>
-                                <button
-                                    class="action-button secondary small"
-                                    type="button"
-                                    data-plan-action="delete-schedule"
-                                    data-plan-id="${escapeHtml(plan.id)}"
-                                >Xóa</button>
-                            </div>
-                        </div>
-                        <div class="plan-card-meta">${classSummary}</div>
-                    </div>
-                `;
-            }).join('');
-        }
-    }
-
-    function handleClassClick(element, classInfo) {
-        if (element.classList.contains('disabled')) return;
-
-        hideRecommendationResult();
-        const isSelected = element.classList.contains('selected');
-        const selectionKey = classInfo.selectionKey;
-        
-        if (isSelected) {
-            element.classList.remove('selected');
-            selectedClasses.delete(selectionKey);
-        } else {
-            handleRegularClassSelection(element, classInfo);
-        }
-
-        updateSelectedClassesList();
-        updateConflicts();
-        checkMissingSubjects();
-    }
-
-    function handleRegularClassSelection(element, classInfo) {
-        if (!hasTimeConflict(classInfo)) {
-            document.querySelectorAll('.class-slot.selected').forEach(el => {
-                const info = JSON.parse(el.dataset.classInfo);
-                if (info.selectionKey === classInfo.selectionKey) {
-                    el.classList.remove('selected');
-                }
-            });
-
-            element.classList.add('selected');
-            selectedClasses.set(classInfo.selectionKey, [classInfo]);
-        } else {
-            showWarning("Lớp này bị trùng thời gian với lớp đã chọn");
-        }
-    }
-
-    function hasTimeConflict(newClass) {
-        let hasConflict = false;
-        selectedClasses.forEach(classes => {
-            classes.forEach(existingClass => {
-                if (existingClass.thu === newClass.thu && existingClass.ca === newClass.ca) {
-                    hasConflict = true;
-                }
-            });
-        });
-        return hasConflict;
-    }
-        function updateSelectedClassesList() {
-        const organizedList = document.getElementById('organizedList');
-        organizedList.innerHTML = '';
-
-        if (selectedClasses.size === 0) {
-            organizedList.innerHTML = '<div class="notice">Chưa có lớp nào được chọn</div>';
-            return;
-        }
-
-        // Group by days
-        const dayGroups = new Map();
-        selectedClasses.forEach(classes => {
-            classes.forEach(classInfo => {
-                const day = classInfo.thu;
-                if (!dayGroups.has(day)) {
-                    dayGroups.set(day, []);
-                }
-                dayGroups.get(day).push(classInfo);
-            });
-        });
-
-        // Sort by days and display
-        Array.from(dayGroups.entries())
-            .sort(([dayA], [dayB]) => dayA - dayB)
-            .forEach(([day, classes]) => {
-                const dayGroup = document.createElement('div');
-                dayGroup.className = 'time-group';
-                
-                const dayHeader = document.createElement('div');
-                dayHeader.className = 'time-header';
-                dayHeader.textContent = `Thứ ${day}`;
-                dayGroup.appendChild(dayHeader);
-
-                classes.sort((a, b) => a.ca - b.ca)
-                    .forEach(classInfo => {
-                        const classItem = document.createElement('div');
-                        classItem.className = 'subject-item';
-                        classItem.innerHTML = `
-                            <span class="course-category">${classInfo.loaiHocPhan}</span><br>
-                            ${classInfo.tenHocPhan}<br>
-                            Mã HP: ${classInfo.maHocPhan} · Nhóm: ${classInfo.soThuTu}<br>
-                            Ca: ${classInfo.ca} (${getTimeSlot(classInfo.ca)})<br>
-                            Phòng: ${classInfo.phongHoc}
-                            ${classInfo.giangVien ? '<br>GV: ' + classInfo.giangVien : ''}
-                        `;
-                        dayGroup.appendChild(classItem);
-                    });
-
-                organizedList.appendChild(dayGroup);
-            });
-    }
-
-    function updateConflicts() {
-        document.querySelectorAll('.class-slot').forEach(element => {
-            if (!element.classList.contains('selected')) {
-                const classInfo = JSON.parse(element.dataset.classInfo);
-                
-                // Check time conflicts
-                const hasConflict = hasTimeConflict(classInfo);
-                
-                // Một lựa chọn cho mỗi học phần hoặc hạng mục tự chọn.
-                const isSameSubjectSelected = selectedClasses.has(classInfo.selectionKey);
-
-                if (hasConflict || isSameSubjectSelected) {
-                    element.classList.add('disabled');
-                } else {
-                    element.classList.remove('disabled');
-                }
-            }
-        });
-    }
-
-    function checkMissingSubjects() {
-        const missingSubjects = [];
-        const completedCourseKeys = getCompletedCourseKeys();
-        const requiredSubjects = [
-            { code: 'FC.004.02', name: 'Tư tưởng Hồ Chí Minh' },
-            { code: 'IR.026.03', name: 'Đàm phán quốc tế' },
-            { code: 'IR.032.03', name: 'Quản trị toàn cầu' },
-            { code: 'IR.011.03', name: 'Quan hệ giữa các nước lớn sau chiến tranh lạnh' },
-            { code: 'IR.007.03', name: 'Chính sách đối ngoại Việt Nam từ 1975 đến nay' },
-            { code: 'E.015.03', name: 'Biên dịch II' }
-        ];
-
-        requiredSubjects.forEach(subject => {
-            if (
-                !completedCourseKeys.has(subject.code)
-                && !selectedClasses.has(subject.code)
-            ) {
-                missingSubjects.push(subject.name);
-            }
-        });
-
-        const warningDiv = document.getElementById('missingSubjects');
-        if (missingSubjects.length > 0) {
-            warningDiv.innerHTML = `
-                <strong>Các môn bắt buộc chưa chọn:</strong>
-                <ul>
-                    ${missingSubjects.map(subject => `<li>${subject}</li>`).join('')}
-                </ul>
-            `;
-            warningDiv.style.display = 'block';
-        } else {
-            warningDiv.style.display = 'none';
-        }
-    }
-
-    function getRecommendationPreferences() {
-        return {
-            density: document.getElementById('densityPreference').value,
-            building: document.getElementById('buildingPreference').value,
-            time: document.getElementById('timePreference').value,
-            avoidSaturday: document.getElementById('avoidSaturdayPreference').checked,
-            supplementary: document.getElementById('supplementaryPreference').value,
-            languageSkill: document.getElementById('languageSkillPreference').value,
-            completedCourses: Array.from(getCompletedCourseKeys())
-        };
-    }
-
-    function getBuilding(room) {
-        const normalizedRoom = String(room || '').trim().toUpperCase();
-        if (normalizedRoom === 'HTB') return 'A';
-        return normalizedRoom.charAt(0);
-    }
-
-    function buildRecommendationGroups(preferences, fixedClasses = []) {
-        const completedCourseCodes = new Set(preferences.completedCourses || []);
-        const fixedSelectionKeys = new Set(
-            fixedClasses.map(classInfo => classInfo.selectionKey)
-        );
-        const groups = requiredSelectionKeys
-            .filter(selectionKey =>
-                !completedCourseCodes.has(selectionKey)
-                && !fixedSelectionKeys.has(selectionKey)
-            )
-            .map(selectionKey => ({
-                selectionKey,
-                options: classData.filter(
-                    classInfo => classInfo.selectionKey === selectionKey
-                )
-            }));
-
-        if (
-            preferences.supplementary === 'any'
-            && !fixedSelectionKeys.has('optional:supplementary')
-        ) {
-            groups.push({
-                selectionKey: 'optional:supplementary',
-                options: classData.filter(
-                    classInfo => classInfo.selectionKey === 'optional:supplementary'
-                        && !completedCourseCodes.has(classInfo.maHocPhan)
-                )
-            });
-        }
-
-        if (
-            preferences.languageSkill === 'any'
-            && !completedCourseCodes.has('optional:language-skill')
-            && !fixedSelectionKeys.has('optional:language-skill')
-        ) {
-            groups.push({
-                selectionKey: 'optional:language-skill',
-                options: classData.filter(
-                    classInfo => classInfo.selectionKey === 'optional:language-skill'
-                        && !isClassCompleted(classInfo, completedCourseCodes)
-                )
-            });
-        }
-
-        return groups.sort((groupA, groupB) => groupA.options.length - groupB.options.length);
-    }
-
-    function scoreRecommendation(classes, preferences) {
-        const dayGroups = new Map();
-        classes.forEach(classInfo => {
-            if (!dayGroups.has(classInfo.thu)) {
-                dayGroups.set(classInfo.thu, []);
-            }
-            dayGroups.get(classInfo.thu).push(classInfo);
-        });
-
-        const dayCounts = Array.from(dayGroups.values()).map(dayClasses => dayClasses.length);
-        const distributionPenalty = preferences.density === 'compact'
-            ? dayGroups.size
-            : dayCounts.reduce((sum, count) => sum + (count * count), 0);
-
-        const buildingMismatch = preferences.building === 'any'
-            ? 0
-            : classes.filter(
-                classInfo => getBuilding(classInfo.phongHoc) !== preferences.building
-            ).length;
-        const saturdayClasses = preferences.avoidSaturday
-            ? classes.filter(classInfo => classInfo.thu === 7).length
-            : 0;
-
-        const targetStart = preferences.time === 'early'
-            ? 1
-            : preferences.time === 'late'
-                ? 2
-                : null;
-        let startPenalty = 0;
-        let exactStartDays = 0;
-        let gapPenalty = 0;
-
-        dayGroups.forEach(dayClasses => {
-            const caList = dayClasses
-                .map(classInfo => classInfo.ca)
-                .sort((caA, caB) => caA - caB);
-            const firstCa = caList[0];
-
-            if (targetStart !== null) {
-                startPenalty += Math.abs(firstCa - targetStart);
-                if (firstCa === targetStart) {
-                    exactStartDays += 1;
-                }
-            }
-
-            for (let index = 1; index < caList.length; index += 1) {
-                gapPenalty += Math.max(0, caList[index] - caList[index - 1] - 1);
-            }
-        });
-
-        return {
-            vector: [
-                saturdayClasses,
-                distributionPenalty,
-                buildingMismatch,
-                startPenalty,
-                gapPenalty
-            ],
-            days: dayGroups.size,
-            dayGroups,
-            buildingMismatch,
-            saturdayClasses,
-            exactStartDays,
-            gapPenalty
-        };
-    }
-
-    function isBetterRecommendation(candidate, currentBest) {
-        if (!currentBest) return true;
-
-        for (let index = 0; index < candidate.score.vector.length; index += 1) {
-            if (candidate.score.vector[index] < currentBest.score.vector[index]) return true;
-            if (candidate.score.vector[index] > currentBest.score.vector[index]) return false;
-        }
-
-        return candidate.signature.localeCompare(currentBest.signature, 'vi') < 0;
-    }
-
-    function findBestRecommendation(preferences, fixedClasses = []) {
-        const groups = buildRecommendationGroups(preferences, fixedClasses);
-        if (groups.some(group => group.options.length === 0)) {
-            return null;
-        }
-
-        let bestRecommendation = null;
-        const chosenClasses = [...fixedClasses];
-        const memoByGroup = groups.map(() => new Map());
-        let initialOccupiedMask = 0;
-        let initialBuildingMismatch = 0;
-
-        for (const classInfo of fixedClasses) {
-            const slotIndex = ((classInfo.thu - 2) * 4) + (classInfo.ca - 1);
-            const slotBit = 1 << slotIndex;
-            if ((initialOccupiedMask & slotBit) !== 0) return null;
-            initialOccupiedMask |= slotBit;
-
-            if (
-                preferences.building !== 'any'
-                && getBuilding(classInfo.phongHoc) !== preferences.building
-            ) {
-                initialBuildingMismatch += 1;
-            }
-        }
-
-        function search(groupIndex, occupiedMask, partialBuildingMismatch) {
-            if (groupIndex === groups.length) {
-                const score = scoreRecommendation(chosenClasses, preferences);
-                const signature = chosenClasses
-                    .map(classInfo => `${classInfo.selectionKey}:${classInfo.maHocPhan}:${classInfo.soThuTu}`)
-                    .sort()
-                    .join('|');
-                const candidate = {
-                    classes: [...chosenClasses],
-                    score,
-                    signature
-                };
-
-                if (isBetterRecommendation(candidate, bestRecommendation)) {
-                    bestRecommendation = candidate;
-                }
-                return;
-            }
-
-            const memo = memoByGroup[groupIndex];
-            const previousMismatch = memo.get(occupiedMask);
-            if (
-                previousMismatch !== undefined
-                && previousMismatch <= partialBuildingMismatch
-            ) {
-                return;
-            }
-            memo.set(occupiedMask, partialBuildingMismatch);
-
-            groups[groupIndex].options.forEach(classInfo => {
-                const slotIndex = ((classInfo.thu - 2) * 4) + (classInfo.ca - 1);
-                const slotBit = 1 << slotIndex;
-                if ((occupiedMask & slotBit) !== 0) return;
-
-                const buildingMismatchIncrement = preferences.building === 'any'
-                    || getBuilding(classInfo.phongHoc) === preferences.building
-                    ? 0
-                    : 1;
-
-                chosenClasses.push(classInfo);
-                search(
-                    groupIndex + 1,
-                    occupiedMask | slotBit,
-                    partialBuildingMismatch + buildingMismatchIncrement
-                );
-                chosenClasses.pop();
-            });
-        }
-
-        search(0, initialOccupiedMask, initialBuildingMismatch);
-        return bestRecommendation;
-    }
-
-    function resetSelectionState() {
-        selectedClasses.clear();
-        isHidingUnselected = false;
-        document.getElementById('hideUnselectedBtn').textContent = 'Ẩn lớp không chọn';
-        document.querySelectorAll('.class-slot').forEach(element => {
-            element.classList.remove('selected', 'disabled');
-            element.style.display = 'block';
-        });
-    }
-
-    function applyRecommendation(recommendation) {
-        const classSlots = Array.from(document.querySelectorAll('.class-slot'));
-
-        recommendation.classes.forEach(classInfo => {
-            const matchingSlot = classSlots.find(element => {
-                const slotInfo = JSON.parse(element.dataset.classInfo);
-                return slotInfo.maHocPhan === classInfo.maHocPhan
-                    && slotInfo.soThuTu === classInfo.soThuTu
-                    && slotInfo.thu === classInfo.thu
-                    && slotInfo.ca === classInfo.ca;
-            });
-
-            if (matchingSlot) {
-                matchingSlot.classList.remove('disabled');
-                matchingSlot.classList.add('selected');
-                matchingSlot.style.display = 'block';
-                selectedClasses.set(classInfo.selectionKey, [classInfo]);
-            }
-        });
-
-        updateSelectedClassesList();
-        updateConflicts();
-        checkMissingSubjects();
-    }
-
-    function showRecommendationResult(recommendation, preferences, fixedClasses = []) {
-        const result = document.getElementById('recommendationResult');
-        const score = recommendation.score;
-        const totalClasses = recommendation.classes.length;
-        const fixedClassIdentities = new Set(
-            fixedClasses.map(getClassIdentity)
-        );
-        const addedClasses = recommendation.classes.filter(
-            classInfo => !fixedClassIdentities.has(getClassIdentity(classInfo))
-        );
-        const preferredBuildingMatches = preferences.building === 'any'
-            ? null
-            : totalClasses - score.buildingMismatch;
-        const targetStartLabel = preferences.time === 'early'
-            ? 'Ca 1'
-            : preferences.time === 'late'
-                ? 'Ca 2'
-                : null;
-        const dayDistribution = Array.from(score.dayGroups.entries())
-            .sort(([dayA], [dayB]) => dayA - dayB)
-            .map(([day, dayClasses]) => `Thứ ${day}: ${dayClasses.length} lớp`)
-            .join(' · ') || 'Không còn môn cần xếp';
-        const completedCourseCount = (preferences.completedCourses || []).length;
-        const supplementaryClass = recommendation.classes.find(
-            classInfo => classInfo.selectionKey === 'optional:supplementary'
-        );
-        const languageSkillClass = recommendation.classes.find(
-            classInfo => classInfo.selectionKey === 'optional:language-skill'
-        );
-
-        result.classList.remove('error');
-        result.innerHTML = `
-            <h3>${fixedClasses.length > 0
-                ? `Đã giữ ${fixedClasses.length} lớp và gợi ý ${addedClasses.length} lớp mới`
-                : `Đã gợi ý ${addedClasses.length} lớp`}</h3>
-            <p>${dayDistribution}. Các lớp đã chọn ban đầu được giữ nguyên; bạn có thể tiếp tục điều chỉnh từng lớp.</p>
-            <div class="recommendation-metrics">
-                <div class="recommendation-metric">
-                    <strong>Lớp giữ nguyên</strong>
-                    ${fixedClasses.length} lớp
-                </div>
-                <div class="recommendation-metric">
-                    <strong>Lớp được gợi ý</strong>
-                    ${addedClasses.length} lớp
-                </div>
-                <div class="recommendation-metric">
-                    <strong>Số ngày học</strong>
-                    ${score.days} ngày
-                </div>
-                <div class="recommendation-metric">
-                    <strong>Tránh Thứ 7</strong>
-                    ${preferences.avoidSaturday
-                        ? score.saturdayClasses === 0
-                            ? 'Không có lớp Thứ 7'
-                            : `${score.saturdayClasses} lớp Thứ 7 là phương án ít nhất`
-                        : 'Không áp dụng'}
-                </div>
-                <div class="recommendation-metric">
-                    <strong>Ưu tiên tòa nhà</strong>
-                    ${totalClasses === 0
-                        ? 'Không còn môn cần xếp'
-                        : preferredBuildingMatches === null
-                        ? 'Không áp dụng'
-                        : `${preferredBuildingMatches}/${totalClasses} lớp ở tòa ${preferences.building}`}
-                </div>
-                <div class="recommendation-metric">
-                    <strong>Giờ bắt đầu</strong>
-                    ${score.days === 0
-                        ? 'Không còn ngày học'
-                        : targetStartLabel === null
-                        ? 'Không áp dụng'
-                        : `${score.exactStartDays}/${score.days} ngày bắt đầu ${targetStartLabel}`}
-                </div>
-                <div class="recommendation-metric">
-                    <strong>Đã học/học vượt</strong>
-                    ${completedCourseCount} môn đã ẩn
-                </div>
-                <div class="recommendation-metric">
-                    <strong>Môn bổ trợ</strong>
-                    ${supplementaryClass ? supplementaryClass.tenHocPhan : 'Không chọn'}
-                </div>
-                <div class="recommendation-metric">
-                    <strong>Kỹ năng ngoại ngữ</strong>
-                    ${languageSkillClass ? languageSkillClass.tenHocPhan : 'Không chọn'}
-                </div>
-            </div>
-        `;
-        result.style.display = 'block';
-    }
-
-    function showRecommendationError(message) {
-        const result = document.getElementById('recommendationResult');
-        result.classList.add('error');
-        result.innerHTML = `<strong>${message}</strong>`;
-        result.style.display = 'block';
-    }
-
-    function hideRecommendationResult() {
-        const result = document.getElementById('recommendationResult');
-        result.style.display = 'none';
-        result.classList.remove('error');
-    }
-
-    function generateRecommendation() {
-        const button = document.getElementById('recommendBtn');
-        const preferences = getRecommendationPreferences();
-        const result = document.getElementById('recommendationResult');
-
-        button.disabled = true;
-        button.textContent = 'Đang tìm lịch...';
-        result.classList.remove('error');
-        result.innerHTML = 'Đang so sánh các phương án không trùng ca...';
-        result.style.display = 'block';
-
-        setTimeout(() => {
-            try {
-                const fixedClasses = getSelectedClassesArray();
-                const recommendation = findBestRecommendation(
-                    preferences,
-                    fixedClasses
-                );
-                if (!recommendation) {
-                    showRecommendationError('Không tìm thấy lịch hoàn chỉnh khi giữ các lớp hiện tại. Hãy đổi hoặc bỏ bớt một lớp đã chọn rồi thử lại.');
-                    return;
-                }
-
-                applyRecommendation(recommendation);
-                showRecommendationResult(
-                    recommendation,
-                    preferences,
-                    fixedClasses
-                );
-            } catch (error) {
-                showRecommendationError('Có lỗi khi tạo gợi ý. Vui lòng thử lại.');
-            } finally {
-                button.disabled = false;
-                button.textContent = 'Gợi ý phần còn thiếu';
-            }
-        }, 0);
-    }
-
-    function showWarning(message) {
-        const warningDiv = document.getElementById('warningMessage');
-        warningDiv.textContent = message;
-        warningDiv.style.display = 'block';
-        setTimeout(() => {
-            warningDiv.style.display = 'none';
-        }, 3000);
-    }
-
-    function getTimeSlot(ca) {
-        const timeSlots = {
-            1: "7:00 - 9:30",
-            2: "9:45 - 12:15",
-            3: "12:45 - 15:15",
-            4: "15:30 - 18:00"
-        };
-        return timeSlots[ca] || "";
-    }
-
-    function setupEventListeners() {
-        // Action buttons
-        document.getElementById('recommendBtn').addEventListener('click', generateRecommendation);
-        document.getElementById('saveSubjectPlansBtn').addEventListener(
-            'click',
-            saveCurrentSubjectPlans
-        );
-        document.getElementById('saveSchedulePlanBtn').addEventListener(
-            'click',
-            saveCurrentSchedulePlan
-        );
-        document.getElementById('schedulePlanName').addEventListener(
-            'keydown',
-            event => {
-                if (event.key !== 'Enter') return;
-                event.preventDefault();
-                saveCurrentSchedulePlan();
-            }
-        );
-        document.getElementById('subjectPlansList').addEventListener(
-            'click',
-            event => {
-                const button = event.target.closest('[data-plan-action]');
-                if (!button) return;
-
-                const action = button.dataset.planAction;
-                const classIdentity = button.dataset.classIdentity;
-                if (action === 'apply-subject') {
-                    const classInfo = getClassByIdentity(classIdentity);
-                    if (classInfo && selectPlannedClass(classInfo)) {
-                        showPlanningMessage('Đã áp dụng phương án lớp.');
-                    }
-                } else if (action === 'delete-subject') {
-                    deleteSubjectPlan(
-                        button.dataset.courseCode,
-                        classIdentity
-                    );
-                }
-            }
-        );
-        document.getElementById('schedulePlansList').addEventListener(
-            'click',
-            event => {
-                const button = event.target.closest('[data-plan-action]');
-                if (!button) return;
-
-                if (button.dataset.planAction === 'apply-schedule') {
-                    applySchedulePlan(button.dataset.planId);
-                } else if (button.dataset.planAction === 'delete-schedule') {
-                    deleteSchedulePlan(button.dataset.planId);
-                }
-            }
-        );
-        document.querySelectorAll('.preference-field select').forEach(select => {
-            select.addEventListener('change', hideRecommendationResult);
-        });
-        document.getElementById('avoidSaturdayPreference').addEventListener(
-            'change',
-            hideRecommendationResult
-        );
-        document.getElementById('completedCourseOptions').addEventListener(
-            'change',
-            event => {
-                if (!event.target.classList.contains('completed-course-checkbox')) return;
-                hideRecommendationResult();
-                applyCompletedCourseVisibility();
-                renderPlanningState();
-            }
-        );
-
-        document.getElementById('hideUnselectedBtn').addEventListener('click', function() {
-            isHidingUnselected = !isHidingUnselected;
-            this.textContent = isHidingUnselected ? 'Hiện tất cả lớp' : 'Ẩn lớp không chọn';
-            document.querySelectorAll('.class-slot').forEach(el => {
-                if (!el.classList.contains('selected')) {
-                    el.style.display = isHidingUnselected ? 'none' : 'block';
-                }
-            });
-        });
-
-        document.getElementById('clearSelectionsBtn').addEventListener('click', function() {
-            resetSelectionState();
-            hideRecommendationResult();
-            updateSelectedClassesList();
-            checkMissingSubjects();
-        });
-
-        document.getElementById('exportBtn').addEventListener('click', exportToFile);
-    }
-
-    function exportToFile() {
-        let content = "THỜI KHÓA BIỂU\n\n";
-
-        // Group by days
-        const dayGroups = new Map();
-        selectedClasses.forEach(classes => {
-            classes.forEach(classInfo => {
-                const day = classInfo.thu;
-                if (!dayGroups.has(day)) {
-                    dayGroups.set(day, []);
-                }
-                dayGroups.get(day).push(classInfo);
-            });
-        });
-
-        // Sort by days and create content
-        Array.from(dayGroups.entries())
-            .sort(([dayA], [dayB]) => dayA - dayB)
-            .forEach(([day, classes]) => {
-                content += `\nThứ ${day}:\n`;
-                classes.sort((a, b) => a.ca - b.ca)
-                    .forEach(classInfo => {
-                        content += `- ${classInfo.tenHocPhan}\n`;
-                        content += `  Mã HP: ${classInfo.maHocPhan}\n`;
-                        content += `  Nhóm: ${classInfo.soThuTu}\n`;
-                        content += `  Hạng mục: ${classInfo.loaiHocPhan}\n`;
-                        content += `  Ca: ${classInfo.ca} (${getTimeSlot(classInfo.ca)})\n`;
-                        content += `  Phòng: ${classInfo.phongHoc}\n`;
-                        if (classInfo.giangVien) {
-                            content += `  GV: ${classInfo.giangVien}\n`;
-                        }
-                        content += '\n';
-                    });
-            });
-
-        const blob = new Blob([content], { type: 'text/plain' });
-        const url = window.URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'thoikhoabieu.txt';
-        document.body.appendChild(a);
-        a.click();
-        window.URL.revokeObjectURL(url);
-        document.body.removeChild(a);
-    }
 </script>
+</body>
 </html>
