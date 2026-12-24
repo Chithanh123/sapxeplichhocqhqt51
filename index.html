@@ -753,7 +753,44 @@
         .gpa-error{color:#b12525;font-size:.88rem;min-height:1.2em}
         @media(max-width:600px){.gpa-panel{padding:.8rem}.gpa-table{font-size:.83rem}.gpa-table th,.gpa-table td{padding:.45rem .3rem}.gpa-result{padding:.8rem}.gpa-result strong{font-size:1.65rem}}
 
-</style>
+
+        /* Compact timetable only: group parallel classes without changing bundle selection. */
+        .timetable {border-collapse:separate;border-spacing:0;box-shadow:none;border:1px solid #dce4ed;border-radius:9px;}
+        .timetable th {padding:.65rem .45rem;background:#f2f6fa;color:#293d55;border-bottom:1px solid #dce4ed;}
+        .timetable td {border:0;border-right:1px solid #dce4ed;border-bottom:1px solid #dce4ed;padding:.34rem;min-width:140px;height:88px;}
+        .timetable td:last-child {border-right:0;}
+        .timetable tbody tr:last-child td {border-bottom:0;}
+        .timetable td.time-cell {min-width:76px;width:76px;padding:.65rem .3rem;background:#f7f9fc;color:#263c54;position:sticky;left:0;z-index:2;}
+        .timetable .ca-time {font-size:.73rem;line-height:1.3;}
+        .timetable .class-slot {--slot-color:#2f6cba;--slot-bg:#e8f1ff;position:relative;margin:0 0 .35rem;padding:.43rem .48rem;line-height:1.28;font-size:.82rem;color:#24354a;background:var(--slot-bg);border:1px solid color-mix(in srgb,var(--slot-color),transparent 76%);border-left:3px solid var(--slot-color);border-radius:7px;box-shadow:none;}
+        .timetable .class-slot:last-child {margin-bottom:0;}
+        .timetable .class-slot.elective {--slot-color:#4b854a;--slot-bg:#e9f5e8;}
+        .timetable .class-slot.supplementary {--slot-color:#b7791f;--slot-bg:#fff2df;}
+        .timetable .class-slot.language-skill {--slot-color:#7053aa;--slot-bg:#f0eaff;}
+        .timetable .class-slot:hover {background:var(--slot-bg);transform:none;box-shadow:0 1px 3px #20304712;}
+        .timetable .class-slot .course-name {display:block;font-weight:650;}
+        .timetable .class-slot.selected {background:var(--slot-bg);border-color:var(--slot-color);box-shadow:0 0 0 1px var(--slot-color) inset;}
+        .timetable .class-slot.selected .course-name {padding-right:.9rem;}
+        .timetable .class-slot.selected::after {content:"✓";position:absolute;top:.36rem;right:.39rem;color:var(--slot-color);font-weight:800;font-size:.83rem;pointer-events:none;}
+        .timetable .class-slot.disabled {background:var(--slot-bg);opacity:.36;}
+        .timetable .class-slot.alternative-group:not(.selected) {opacity:.40;}
+        .timetable .class-slot.alternative-group:not(.disabled):hover,.timetable .class-slot.alternative-group:not(.disabled):focus-within {opacity:1;}
+        .timetable .class-slot.grouped {cursor:default;}
+        .timetable .group-options {display:flex;flex-wrap:wrap;gap:.19rem;margin-top:.27rem;}
+        .timetable .group-option,.timetable .single-group-id {display:inline-block;max-width:100%;padding:.14rem .25rem;border:1px solid #ffffffbb;border-radius:4px;color:#35465c;background:#ffffffcf;font-size:.65rem;line-height:1.3;font-weight:600;text-align:left;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;}
+        .timetable button.group-option {cursor:pointer;transition:background .12s,border-color .12s;min-height:22px;}
+        .timetable button.group-option:hover,.timetable button.group-option:focus-visible {background:#fff;border-color:var(--slot-color);outline:2px solid var(--slot-color);outline-offset:1px;}
+        .timetable button.group-option[aria-disabled="true"] {cursor:not-allowed;}
+        .timetable .group-option .slot-details {display:block;font-size:.68rem;font-weight:400;line-height:1.3;margin-top:.14rem;}
+        .timetable .class-slot .course-category{font-size:.65rem;padding:.1rem .3rem;margin-bottom:.22rem;}
+        .timetable .class-slot>.slot-details {display:block;font-size:.72rem;line-height:1.35;margin-top:.2rem;}
+        .minimal-view .timetable .class-slot>.slot-details,.minimal-view .timetable .group-option .slot-details{display:none;}
+        .minimal-view .timetable .class-slot .single-group-id{display:inline-block;margin-top:.25rem;}
+        .timetable .class-slot .single-group-id{display:none;}
+        .minimal-view .timetable .class-slot {font-size:.82rem;padding:.43rem .48rem;}
+        @media(max-width:768px){.timetable td{min-width:136px;padding:.28rem}.timetable td.time-cell{min-width:68px;width:68px}.timetable button.group-option{min-height:26px;font-size:.67rem}}
+
+    </style>
 </head>
 <body>
     <div class="container">
@@ -974,7 +1011,7 @@
             <button id="resetGrades" class="action-button outline" type="button">Xóa điểm</button>
           </div>
           <div class="gpa-goal" aria-labelledby="gpaGoalTitle">
-            <div><label id="gpaGoalTitle" for="gpaTarget">Mục tiêu điểm trung bình cuối cùng</label><input id="gpaTarget" class="gpa-input" type="text" inputmode="decimal" autocomplete="off" maxlength="13" value="8,41111" aria-describedby="gpaGoalNote"><small>Điều chỉnh mục tiêu từ 0 đến 10.</small></div>
+            <div><label id="gpaGoalTitle" for="gpaTarget">Mục tiêu điểm trung bình cuối cùng</label><input id="gpaTarget" class="gpa-input" type="text" inputmode="decimal" autocomplete="off" maxlength="13" value="8,41200" aria-describedby="gpaGoalNote"><small>Điều chỉnh mục tiêu từ 0 đến 10.</small></div>
             <div aria-live="polite"><span>Điểm trung bình cần đạt ở các môn còn lại</span><strong id="gpaGoalValue">—</strong><small id="gpaGoalNote"></small></div>
           </div>
           <div class="gpa-table-wrap">
@@ -1011,7 +1048,6 @@ const selected = new Map(); // selectionKey -> whole bundle; paired sessions nev
 let completed=new Set(), hideUnselected=false, minimalView=false, warningTimer;
 const storageKey='qhqt51-planning-hk6-2026-27-v1'; // do not overwrite HK5 saved plans
 let plans={subjectPlans:{},schedulePlans:[],completed:[],minimalView:false};
-const slotElements=new Map();
 const slotCourseCounts=new Map();
 for(const s of classData){const key=`${s.thu}:${s.ca}:${s.courseKey}`;slotCourseCounts.set(key,(slotCourseCounts.get(key)||0)+1);}
 const showMinimalClassId=s=>(slotCourseCounts.get(`${s.thu}:${s.ca}:${s.courseKey}`)||0)>1;
@@ -1062,23 +1098,6 @@ function init(){
   }catch{}
   completed=new Set(plans.completed.filter(k=>courses.has(k)));
   minimalView=plans.minimalView;
-  for(const s of classData){
-    const b=bundles.get(s.bundleId),cell=$(`cell-${s.thu}-${s.ca}`);
-    if(!cell)continue;
-    const el=document.createElement('div');
-    el.className='class-slot '+(s.category==='supplementary'?'supplementary':s.category==='skill'?'language-skill':s.category==='elective'?'elective':'required');
-    el.dataset.classInfo=JSON.stringify(s);
-    el.dataset.bundleId=b.id;el.dataset.courseKey=s.courseKey;
-    el.tabIndex=0;el.setAttribute('role','button');
-    el.setAttribute('aria-label',`${s.tenHocPhan} · Nhóm ${s.soThuTu} · Thứ ${s.thu}, ca ${s.ca} · Phòng ${s.phongHoc}`);
-    el.innerHTML=`<span class="slot-details"><span class="course-category">${categories[s.category]}</span><br></span><strong class="course-name">${esc(s.tenHocPhan)}</strong><span class="slot-details"><br>Mã HP: ${esc(s.maHocPhan)} · Nhóm ${esc(s.soThuTu)}<br>Phòng: ${esc(s.phongHoc)}${b.sessions.length>1?'<br><span class="paired-note">Chọn cả hai buổi cùng nhóm '+esc(b.group)+'</span>':''}${s.note?'<br><span class="course-note">'+esc(s.note)+'</span>':''}</span>`;
-    if(showMinimalClassId(s)){const label=document.createElement('span');label.className='minimal-class-id';label.textContent=`${s.maHocPhan} · Nhóm ${s.soThuTu}`;el.appendChild(label);}
-    el.addEventListener('click',()=>pickBundle(b,{toggle:true}));
-    el.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();pickBundle(b,{toggle:true});}});
-    cell.appendChild(el);
-    if(!slotElements.has(b.id))slotElements.set(b.id,[]);
-    slotElements.get(b.id).push(el);
-  }
   for(const c of courseList){
     const label=document.createElement('label');label.className='completed-course-option';
     const cb=document.createElement('input');cb.type='checkbox';cb.className='completed-course-checkbox';cb.value=c.key;cb.checked=completed.has(c.key);
@@ -1110,23 +1129,68 @@ function init(){
   document.querySelectorAll('.preference-field select,.preference-field input').forEach(e=>e.addEventListener('change',hideResult));
   render();
 }
+function renderTimetable(){
+  const focusRow=document.activeElement?.dataset?.sessionRow;
+  const focusTargets=new Map();
+  for(let d=2;d<=7;d++)for(let ca=1;ca<=4;ca++){
+    const cell=$(`cell-${d}-${ca}`);if(!cell)continue;
+    cell.replaceChildren();
+    const byCourse=new Map();
+    for(const s of classData){
+      if(s.thu!==d||s.ca!==ca||completed.has(s.courseKey))continue;
+      const b=bundles.get(s.bundleId),active=selected.get(b.selectionKey)?.id===b.id;
+      if(!active&&hideUnselected)continue;
+      const err=active?null:validateBundle(b);
+      const alt=!active&&selected.get(b.selectionKey)?.courseKey===b.courseKey;
+      const state=active?'selected':(err?'disabled':'available')+(alt?' alternative-group':'');
+      if(!byCourse.has(s.courseKey))byCourse.set(s.courseKey,new Map());
+      const states=byCourse.get(s.courseKey);
+      if(!states.has(state))states.set(state,[]);
+      states.get(state).push({s,b,active,err});
+    }
+    for(const states of byCourse.values()){
+      const groups=[...states].sort(([a],[b])=>Number(b==='selected')-Number(a==='selected'));
+      for(const [state,items] of groups){
+        const {s}=items[0];
+        const cat=s.category==='skill'?'language-skill':s.category;
+        const card=document.createElement('div');
+        card.className=`class-slot ${cat}${state==='available'?'':' '+state.replace('available','').trim()}${items.length>1?' grouped':''}`;
+        const category=document.createElement('span');category.className='slot-details course-category';category.textContent=categories[s.category];card.appendChild(category);
+        const title=document.createElement('strong');title.className='course-name';title.textContent=s.tenHocPhan;card.appendChild(title);
+        const details=({s,b})=>`Phòng: ${esc(s.phongHoc)}${b.sessions.length>1?'<br><span class="paired-note">Cả hai buổi nhóm '+esc(b.group)+'</span>':''}${s.note?'<br><span class="course-note">'+esc(s.note)+'</span>':''}`;
+        const bind=(el,{s,b,active,err},nativeButton=false)=>{
+          el.dataset.classInfo=JSON.stringify(s);el.dataset.bundleId=b.id;el.dataset.courseKey=s.courseKey;el.dataset.sessionRow=String(s.row);
+          if(!nativeButton){el.tabIndex=0;el.setAttribute('role','button');el.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();pickBundle(b,{toggle:true});}});}
+          el.setAttribute('aria-label',`${s.tenHocPhan} · ${s.maHocPhan} · Nhóm ${s.soThuTu} · Thứ ${s.thu}, ca ${s.ca} · Phòng ${s.phongHoc}`);
+          el.setAttribute('aria-pressed',String(active));el.setAttribute('aria-disabled',String(!!err));
+          el.title=`${s.tenHocPhan}\n${s.maHocPhan} · Nhóm ${s.soThuTu} · Phòng ${s.phongHoc}\n${err||(active?'Bấm để bỏ toàn bộ nhóm':`Chọn nhóm ${b.group}`)}`;
+          el.addEventListener('click',()=>pickBundle(b,{toggle:true}));
+          focusTargets.set(String(s.row),el);
+        };
+        if(items.length===1){
+          const item=items[0],desc=document.createElement('span');desc.className='slot-details';
+          desc.innerHTML=`Mã HP: ${esc(s.maHocPhan)} · Nhóm ${esc(s.soThuTu)}<br>${details(item)}`;card.appendChild(desc);
+          if(showMinimalClassId(s)){const id=document.createElement('span');id.className='single-group-id';id.textContent=`${s.maHocPhan} · N${s.soThuTu}`;card.appendChild(id);}
+          bind(card,item);
+        }else{
+          const opts=document.createElement('div');opts.className='group-options';
+          for(const item of items){
+            const {s}=item,btn=document.createElement('button');btn.type='button';btn.className='group-option';
+            btn.innerHTML=`${esc(s.maHocPhan)} · N${esc(s.soThuTu)}<span class="slot-details">${details(item)}</span>`;
+            bind(btn,item,true);opts.appendChild(btn);
+          }
+          card.appendChild(opts);
+        }
+        cell.appendChild(card);
+      }
+    }
+  }
+  if(focusRow&&focusTargets.has(focusRow))focusTargets.get(focusRow).focus({preventScroll:true});
+}
 function render(){
   if(document.body)document.body.classList.toggle('minimal-view',minimalView);
   $('minimalViewBtn').textContent=minimalView?'Giao diện chi tiết':'Giao diện tối giản';$('minimalViewBtn').setAttribute?.('aria-pressed',String(minimalView));
-  for(const [id,els] of slotElements){
-    const b=bundles.get(id),active=selected.get(b.selectionKey)?.id===id,done=completed.has(b.courseKey);
-    const err=!active&&!done?validateBundle(b):null;
-    for(const el of els){
-      el.classList.toggle('selected',active);el.classList.toggle('disabled',!!err);el.classList.toggle('completed-course',done);
-      el.classList.toggle('alternative-group',!active&&selected.get(b.selectionKey)?.courseKey===b.courseKey);
-      el.style.display=done||(!active&&hideUnselected)?'none':'block';
-      el.setAttribute('aria-pressed',String(active));el.setAttribute('aria-disabled',String(!!err||done));
-      const session=JSON.parse(el.dataset.classInfo);el.title=`${session.tenHocPhan}
-Nhóm ${session.soThuTu} · Thứ ${session.thu}, ca ${session.ca} · Phòng ${session.phongHoc}
-${session.maHocPhan} · ${categories[session.category]}
-${err||(active?'Bấm để bỏ toàn bộ nhóm':`Chọn nhóm ${b.group}`)}`;
-    }
-  }
+  renderTimetable();
   $('hideUnselectedBtn').textContent=hideUnselected?'Hiện tất cả lớp':'Ẩn lớp không chọn';
   const picked=selectedBundles(),credits=picked.reduce((n,b)=>n+b.credits,0);
   const requiredDone=requiredCourses.filter(c=>completed.has(c.key)||selected.has(c.key)).length;
